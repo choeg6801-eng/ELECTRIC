@@ -589,9 +589,133 @@ html[data-theme="e"] .lp .proof{border-radius:0}
   .hero-grid .prow{padding:12px 14px;font-size:14px}
 }
 @media (min-width:1080px) and (max-height:760px){ .hero-grid .paper p.l:nth-of-type(n+5){display:none} }
+/* ================= Work surface refinement (2026.12) =================
+   Quiet, information-dense surface for daily use: neutral paper, hairline borders,
+   one accent blue, status as dot + label, numbers in tabular figures. */
+.app-root{--paper:#F4F5F7;--card:#FFFFFF;--line:#E2E5EA;--line2:#CDD3DB;--ink:#111B2B;--ink-2:#3A4657;--ink-3:#5E6978;--blue:#1F5FD1;--blue-soft:#EAF1FD;
+  --ok:#1D7A46;--adj:#8F5608;--no:#B42318;--ask:#5B47B6;--info:#5E6978;
+  --ok-bg:#E9F6EE;--adj-bg:#FDF3E3;--no-bg:#FDECEA;--ask-bg:#F0EDFB;--info-bg:#EEF0F3;
+  background:var(--paper)!important;background-image:none!important;font-size:14px;letter-spacing:-.003em}
+html[data-theme] .app-root{background-image:none!important}
+.app-root .rail{background:#0F1B2E!important;background-image:none!important;padding:20px 12px}
+.app-root .rail .brand{font-size:17px;letter-spacing:-.01em}
+.app-root .rail .new{background:#FFFFFF;color:#0F1B2E;border:0;border-radius:8px;min-height:40px;font-size:14px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.app-root .rail .new:hover{background:#E9EEF6}
+.app-root .rail nav button{min-height:38px;border-radius:6px;font-size:14px;color:#AEB9C8}
+.app-root .rail nav button[aria-current="page"]{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 2px 0 0 #7FB0FF}
+.app-root .rail .lbl{font-size:11px;letter-spacing:.06em;color:#7D8BA0}
+.app-root .rail .up{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px}
+/* cards & type */
+.app-root .card,.app-root .kpi,.app-root .tbl-wrap{border-radius:10px!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.app-root .ttl{font-size:clamp(20px,2.2vw,24px);font-weight:700;letter-spacing:-.018em;line-height:1.3}
+.app-root .lede-a{font-size:14.5px;color:var(--ink-3)}
+.app-root .hint{color:var(--ink-3)}
+.app-root .mono{font-family:var(--f-sans)}
+.app-root .kpi{padding:14px 16px}
+.app-root .kpi .l{font-size:12px;font-weight:500;color:var(--ink-3)}
+.app-root .kpi .v{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.app-root .verdict{border-radius:10px;border-width:1px;box-shadow:none}
+.app-root .v-bid{background:#F2FAF5;border-color:#BFE3CC}
+.app-root .v-review{background:#FFFAF0;border-color:#EFD9A6}
+.app-root .v-nobid{background:#FDF4F3;border-color:#F1C4BF}
+.app-root .verdict .big{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em}
+/* buttons */
+.app-root .btn-a{border-radius:8px;min-height:38px;padding:0 14px;font-size:13.5px;font-weight:500;border-color:var(--line2);color:var(--ink)}
+.app-root .btn-a:hover{border-color:#9AA5B4;color:var(--ink);background:#FAFBFC}
+.app-root .btn-a.pri{background:#0F1B2E;border-color:#0F1B2E;color:#fff}
+.app-root .btn-a.pri:hover{background:#1C2B44;color:#fff}
+.app-root .btn-a.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.app-root .btn-a.danger{color:var(--no);border-color:#F0C6C1}
+.app-root .btn-a.danger:hover{background:var(--no-bg);color:var(--no);border-color:#E7A59D}
+.app-root .btn-a.blue:hover{background:#184FB3;color:#fff}
+.app-root .btn-sm{min-height:32px;padding:0 11px;font-size:13px;border-radius:7px}
+.app-root .ainput,.app-root .aselect{border-radius:8px;border-color:var(--line2);min-height:40px}
+.app-root .atext{border-radius:8px;border-color:var(--line2)}
+.app-root .atext.letter{min-height:440px;font-size:14.5px;line-height:1.75;padding:16px 18px}
+.app-root .chip{min-height:32px;padding:0 12px;border-radius:7px;font-size:13px;border-color:var(--line)}
+.app-root .chip[aria-pressed="true"]{background:#0F1B2E;border-color:#0F1B2E}
+/* status: dot + label instead of filled pills */
+.app-root .st{background:transparent!important;padding:0;gap:6px;font-size:12.5px;font-weight:600;border-radius:0}
+.app-root .st::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.app-root .st-info{color:#5E6978}
+.app-root .st-ai,.app-root .st-man{background:#EEF1F5!important;padding:1px 7px;border-radius:4px;font-weight:500}
+.app-root .st-ai::before,.app-root .st-man::before{display:none}
+/* page references read like footnote markers, not underlined links */
+.app-root .linkbtn[data-ev]{font-family:var(--f-sans);font-size:12px;font-weight:500;color:var(--ink-2);text-decoration:none;background:#EEF1F5;border-radius:4px;padding:2px 7px;min-height:24px}
+.app-root .linkbtn[data-ev]:hover{background:var(--blue-soft);color:var(--blue)}
+/* tabs stay in reach while scrolling long tables */
+.app-root .tabs{position:sticky;top:0;z-index:20;background:var(--paper);margin:18px 0 20px;border-bottom:1px solid var(--line);gap:2px}
+@media (max-width:860px){.app-root .tabs{top:var(--railH,128px);-webkit-mask-image:none!important;mask-image:none!important;box-shadow:0 1px 0 var(--line)}}
+.app-root .tabs button{min-height:44px;padding:0 12px;font-size:14px;color:var(--ink-3)}
+.app-root .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.app-root .tabs .c{font-family:var(--f-sans);font-size:11.5px;color:#5E6978;font-variant-numeric:tabular-nums}
+/* compare table */
+.app-root table.tbl{font-size:13.5px}
+.app-root .tbl th{font-size:11.5px;letter-spacing:.02em;background:#FAFBFC;color:var(--ink-3);padding:10px 14px}
+.app-root .tbl td{padding:11px 14px;border-top-color:#EEF0F3}
+.app-root .tbl tr.grp td{background:#F7F8FA;font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);padding:8px 14px}
+.app-root .tbl tr.hot td{background:#FFFCF5}
+.app-root .tbl .it{font-weight:600;color:var(--ink)}
+.app-root .tbl .note{font-size:12px}
+.app-root .tbl td:last-child .btn-a{min-height:30px;padding:0 10px;font-size:12.5px}
+@media (hover:hover) and (pointer:fine){
+  .app-root .tbl tbody tr:not(.grp) td:last-child .btn-a{opacity:0;transition:opacity .12s}
+  .app-root .tbl tbody tr:hover td:last-child .btn-a,.app-root .tbl tbody tr:focus-within td:last-child .btn-a{opacity:1}
+}
+.app-root .list-row{padding:13px 20px}
+.app-root .list-row .t{font-size:14.5px}
+/* collapsible sections */
+.fold{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:15px 44px 15px 20px;position:relative;font-size:14.5px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .ft{font-weight:600;color:var(--ink)}
+.fold>summary .fs{font-size:12.5px;color:var(--ink-3)}
+.fold>summary::after{content:"";position:absolute;right:22px;top:21px;width:7px;height:7px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(45deg);transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(-135deg);top:24px}
+.fold>summary:hover .ft{color:var(--blue)}
+.fold>.card{margin-top:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0 0 10px 10px!important}
+.issues-card .between.pad p{font-size:15px}
+@media (prefers-reduced-motion:reduce){.fold>summary::after{transition:none}}
+
+/* Landing refinement: ruled lists instead of boxed icon cards, no code-comment eyebrows */
+html[data-theme="b"] .eyebrow::before{content:none}
+html[data-theme="b"] .eyebrow{font-size:12.5px;letter-spacing:.08em}
+html[data-theme="b"] #features .grid3{gap:0 40px}
+html[data-theme="b"] #features .fcard{background:transparent;border:0;border-top:1px solid var(--nline);border-radius:0;padding:26px 0 30px}
+html[data-theme="b"] #features .fcard:hover{transform:none;border-color:var(--cyan)}
+html[data-theme="b"] #features .fcard h3{margin-top:14px;font-size:18px}
+html[data-theme="b"] #features .fcard svg{opacity:.85}
+html[data-theme="b"] .fcard,html[data-theme="b"] .ucard{border-style:solid}
+html[data-theme="b"] .ucard:hover,html[data-theme="b"] .fcard:hover{transform:none}
+html[data-theme="b"] .track{opacity:.7}
+
+.fold[data-fold="biz"]>.card>.between>div>p:first-child{display:none}
+.fold[data-fold="biz"]>.card>.between>div>p.hint{margin-top:0!important}
+.pipe-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media (max-width:720px){.pipe-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.app-root .kpi.pipe{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);cursor:pointer;font:inherit;color:inherit}
+.app-root .kpi.pipe:hover{border-color:#9AA5B4!important}
+.app-root .kpi.pipe .v{font-size:24px;font-weight:700;margin-top:2px}
+/* ---------- Print: content only, as a clean report ---------- */
+.letter-print{display:none}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  html,body,.app-root{background:#fff!important}
+  .rail,.tabs,#themer,.toast,.res-ctl,.res-ex,.app-root button,.app-root select,.fold:not([open]),.ev-list,[data-act],.app-root .linkbtn{display:none!important}
+  .app-root .st,.app-root .linkbtn[data-ev]{display:inline-flex!important}
+  .app{display:block}
+  .main{padding:0!important;max-width:none}
+  .app-root .kpi,.app-root .verdict,.list-row,.task,.tbl tr,.spec-cell{break-inside:avoid}
+  .app-root .tbl-wrap{overflow:visible;border:0!important}
+  .app-root table.tbl{min-width:0;font-size:10.5px}
+  .app-root .atext.letter{display:none!important}
+  .letter-print{display:block;white-space:pre-wrap;font-size:11.5pt;line-height:1.6;color:#000;font-family:var(--f-sans)}
+  .app-root .flex{display:block}
+  .app-root .flex>*{margin-bottom:10px}
+  a{text-decoration:none}
+}
+
 </style>
-</head>
-<body>
 
 <div id="root"></div>
 <script data-compat>
@@ -622,6 +746,7 @@ var BL = (function(){
   function dday(s){ if(!s) return null; return Math.round((fromIso(s) - today0()) / DAY); }
   function ddayText(n){ return n == null ? '-' : n === 0 ? 'D-day' : n > 0 ? 'D-' + n : 'D+' + (-n); }
   function fmtDate(s){ if(!s) return '-'; var d = fromIso(s); return d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate(); }
+  function addDays(s, n){ var d = fromIso(s); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
   var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var MONRE = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
@@ -749,7 +874,7 @@ var BL = (function(){
     try { var m = new RegExp(toks.join('\\s+'), 'i').exec(text); return m ? { i: m.index, len: m[0].length } : null; } catch(e){ return null; }
   }
 
-  var GROUPS = { basic: '입찰 기본정보', tech: '기술 규격', cert: '인증 · 자격', comm: '상업 조건' };
+  var GROUPS = { basic: '입찰 기본정보', tech: '기술 규격', cert: '인증 · 자격', comm: '상업 조건', xq: '견적 조건 (참고 · 점수 제외)' };
   var PER_KO = { day: '일', week: '주', month: '월' };
   function fmtMoney(cur, n){ return cur + ' ' + Number(n).toLocaleString('en-US'); }
   function curCode(c){ c = String(c || '').toUpperCase(); return c === 'US$' || c === '$' ? 'USD' : c === '€' ? 'EUR' : c === '£' ? 'GBP' : c === '$US' ? 'USD' : c === 'GY$' || c === 'G$' ? 'GYD' : c === 'TT$' ? 'TTD' : c === 'J$' ? 'JMD' : c === 'BDS$' ? 'BBD' : /^(?:FCFA|CFA FRANCS?)$/.test(c) ? 'XOF' : c === 'MK' ? 'MWK' : c === 'BIRR' ? 'ETB' : c === 'N$' ? 'NAD' : c === 'JD' ? 'JOD' : /^NRS\.?$/.test(c) ? 'NPR' : /^RS\.?$/.test(c) ? 'Rs' : c; }
@@ -794,7 +919,7 @@ var BL = (function(){
         for(var j = 0; j < sents.length; j++){
           if(first.indexOf(sents[j].page) < 0) continue;
           var m = sents[j].c.match(ORG_RE);
-          if(m && m[1].split(' ').length >= 2){ var o = m[1].replace(/^.*\b(?:RFP|RFQ|Bid|Tender|Blanket|Transformers?|Proposal|Specification|Subject)\s+/, '').replace(/^The /, ''); if(o.split(' ').length >= 2) return { v: { text: o }, page: sents[j].page, quote: sents[j].s }; }
+          if(m && m[1].split(' ').length >= 2){ var o = m[1].replace(/^.*\b(?:RFP|RFQ|Bid|Tender|Blanket|Transformers?|Proposal|Specification|Subject)\s+/, '').replace(/^The /, ''); if(o.split(' ').length >= 2 && !/^(?:Extension|Construction|Supply|Installation|Rehabilitation|Upgrad\w*|Augmentation|Expansion|Reinforcement|Replacement|Procurement|Design|Testing|Commissioning|Erection|Strengthening|Development)\b/i.test(o)) return { v: { text: o }, page: sents[j].page, quote: sents[j].s }; }
         }
         return null;
       },
@@ -921,6 +1046,7 @@ var BL = (function(){
     { k:'capacity', g:'tech', label:'정격 용량', en:'Rated power', unit:'MVA',
       kw:/MVA/i, skip:/short[- ]circuit|fault level|MVAr|kVAr|reactive|interrupting|or (?:above|higher)|rating (?:above|below|upto|up to) \d|typical ratings?|ratings? from \d|price variation|experience|similar|contracts?\b|at least|minimum|turnover/i,
       parse:function(s){
+        s = s.replace(/^\s*\d+(?:\.\d+)+\s+(?=MVA\s+(?:Ratings?|Capacity|Capacities)\s*:?\s*$)/gim, ' ');
         s = s.replace(/(?:(?:on|at)\s+(?:a|the)\s+)?\d+(?:\.\d+)?\s*MVA\s*base\b|base of (?:the )?\d+(?:\.\d+)?\s*MVA/gi, ' ');
         var C2 = '\\s*(?:\\(?\\s*' + COOL + '\\s*\\)?)?', mm = s.match(new RegExp('(\\d{1,4}(?:\\.\\d+)?)\\s*MVA' + C2 + '\\s*\\/\\s*(\\d{1,4}(?:\\.\\d+)?)\\s*MVA(?:' + C2 + '\\s*\\/\\s*(\\d{1,4}(?:\\.\\d+)?)\\s*MVA)?'));
         if(mm){ var s3 = [+mm[1], +mm[2]].concat(mm[3] ? [+mm[3]] : []); if(s3.every(function(x, i){ return !i || x > s3[i - 1]; })) return { mva: s3[s3.length - 1], stages: s3 }; }
@@ -1117,10 +1243,12 @@ var BL = (function(){
       edit:function(s){ return { required: !/불필요|not|\bno\b/i.test(s) }; },
       show:function(v){ return v.required ? '등록 필수 (제출 전)' : '요구 없음'; } },
     { k:'delivery', g:'comm', label:'납기', en:'Delivery period', unit:'주',
-      kw:/deliver|completion|complete the (?:Works|supply|delivery|contract)|shipment|supply period|time for completion|lead[- ]time|\d\s*(?:weeks?|months?|days?) (?:after|from) (?:the )?(?:issue|receipt|date) of (?:the )?(?:LPO|LOA|NOA|P\.?O\.?|purchase order|order|letter of award)/i,
+      kw:/deliver|completion|complete the (?:Works|supply|delivery|contract)|shipment|supply period|time for completion|lead[- ]time|contract (?:duration|period)\s+(?:is|shall be|will be|:)|duration of (?:the )?contract|\d\s*(?:weeks?|months?|days?) (?:after|from) (?:the )?(?:issue|receipt|date) of (?:the )?(?:LPO|LOA|NOA|P\.?O\.?|purchase order|order|letter of award)/i,
       skip:/warrant|guarantee|defects|liquidated|validity|valid for|drawings?|invoice|payment|notif|bid security|questions?|bids? (?:must|shall|should) be (?:delivered|submitted)|(?:bid|tender|proposal)s? (?:submission|opening)|delivered to the address/i,
       parse:function(s){
         s = s.replace(/\d{1,3}\s*(?:calendar\s+)?(?:weeks?|months?|days?|years?)\s+(?:from|after)\s+(?:the\s+)?(?:last\s+|final\s+|complete\s+)?(?:date of\s+)?(?:delivery|commissioning|acceptance|taking[- ]over)\b|\d{1,3}\s*(?:weeks?|months?|days?|years?)\s+(?:from|after)\s+the\s+Delivery Date/gi, ' ');
+        var cd = s.match(/(?:contract (?:duration|period)|duration of (?:the )?contract)\s*(?:is|shall be|will be|:|of)?\s*(?:\w+\s+)?\(?(\d{1,2})\)?\s*(?:calendar\s+)?(months?|weeks?)\b/i);
+        if(cd && !/framework|rate contract|maintenance|O\s?&\s?M|operation and|service contract|consultan/i.test(s)){ var cw = /^w/i.test(cd[2]) ? +cd[1] : Math.round(+cd[1] * 4.345); if(cw >= 8 && cw <= 104) return { weeks: cw, completion: true }; }
         var ym = s.match(/within\s+(?:a\s+period\s+of\s+)?(\d{1,2}|one|two)\s*\(?\w*\)?\s*years?\b/i); if(ym && /deliver|supply|complet/i.test(s)){ var yn = /^\d/.test(ym[1]) ? +ym[1] : ym[1].toLowerCase() === 'one' ? 1 : 2; if(yn >= 1 && yn <= 3) return { weeks: Math.round(yn * 52.18) }; }
         var m = s.match(/within\s+(\d{1,3})\s*\(?\w*\)?\s*(?:calendar\s+)?(weeks?|days?|months?)/i) || s.match(/(\d{1,3})\s*(?:calendar\s+)?(weeks?|days?|months?)\s+(?:from|after|of|ARO|ex)/i) || s.match(/(?:delivery(?: (?:period|time|schedule))?|completion period|time for completion|lead[- ]time)\s*(?:of|:|is|shall be)?\s*[:\-]?\s*(\d{1,3})\s*(?:calendar\s+)?(weeks?|days?|months?)/i);
         if(!m) m = s.match(/(?:delivery|completion|supply)[^.;]{0,50}?(?:not (?:ordinarily )?exceed(?: more than)?|no(?:t)? later than|maximum of)\s+(\d{1,3})\s*(?:calendar\s+)?(weeks?|days?|months?)/i) || s.match(/(\d{1,3})\s*(weeks?|months?|days?) (?:after|from) (?:the )?(?:issue|receipt|date) of (?:the )?(?:LPO|LOA|NOA|P\.?O\.?|purchase order|order|letter of award)/i);
@@ -1130,9 +1258,9 @@ var BL = (function(){
         var dm = s.match(/(?:shipment|deliver(?:y|ed))[^.;]{0,40}?\b(?:on|by|before|no later than)\s+([^.;]{6,40})/i); if(dm){ var d = findDate(dm[1]); if(d) return { date: d }; }
         return null;
       },
-      rank:function(v){ return v.weeks ? 2 : v.date ? 1 : 0; },
+      rank:function(v){ return v.weeks ? (v.completion ? 1.5 : 2) : v.date ? 1 : 0; },
       edit:function(s){ var n = nums(s); if(!n.length) return null; return { weeks: /년|year/i.test(s) ? Math.round(n[0] * 52.18) : /개월|month/i.test(s) ? Math.round(n[0] * 4.345) : /일|day/i.test(s) ? Math.ceil(n[0] / 7) : n[0] }; },
-      show:function(v){ return v.weeks ? v.weeks + '주 이내' : v.date ? '지정일 ' + fmtDate(v.date) : '입찰자 제시'; } },
+      show:function(v){ return v.weeks ? v.weeks + '주 이내' + (v.completion ? ' (계약 기간 · 설치 완료까지)' : '') : v.date ? '지정일 ' + fmtDate(v.date) : '입찰자 제시'; } },
     { k:'incoterms', g:'comm', label:'인코텀즈', en:'Delivery term (Incoterms)',
       kw:/\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP|DDU)\b|\bF\.?\s?O\.?\s?R\.?\s*(?:\(?\s*)?(?:Destination|site|Purchaser|consignee)/,
       parse:function(s){ var fr = s.match(/\bF\.?\s?O\.?\s?R\.?\s*(Destination|site|Purchaser|consignee)([^.;(\n]{0,48})/); if(fr && !/\b(EXW|FCA|FOB|CFR|CIF|CPT|CIP|DAP|DDP)\b/.test(s)) return { term: 'FOR', place: (fr[1] + fr[2]).replace(/\s*(?:\[|cost|price|basis).*$/i, '').replace(/[\s,]+$/, '').trim() }; var re = /\b(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP|DDU)\b[\s,]*([^.(;\n]{0,64})/g, m, mm; while((mm = re.exec(s))){ if(mm[1] === 'CFR' && (/\d\s*$/.test(s.slice(0, mm.index)) || /^Part\b/i.test(mm[2]))) continue; m = mm; break; } return m ? { term: m[1], place: m[2].replace(/^(at|to)\s+/i, '').replace(/(?:^|\s+)(?:Incoterms?|basis|terms?).*$/i, '').replace(/,\s+(?:of|for|with|within|from|after|and|in)\b.*$/i, '').replace(/\s+(?:within|from|after)\b.*$/i, '').replace(/,\s*\d.*$/, '').replace(/[\s,)\]]+$/, '').replace(/^.*\b(?:transformers?|equipment|goods|price)\b.*$/i, '').replace(/^[-–\s]+/, '').replace(/named place.*$/i, '').trim().replace(/^[^A-Za-z]*$/, '').replace(/^(.{40}\S*?)\s.*$/, '$1') } : null; },
@@ -1182,7 +1310,68 @@ var BL = (function(){
         return { fixed: !adj && /firm|fixed|no increase|not be subject|not be adjust|no price adjustment|remain fixed/i.test(s) };
       },
       edit:function(s){ return { fixed: /고정|fixed|없음|\bno\b/i.test(s) }; },
-      show:function(v){ return v.fixed ? '고정가 · 조정 없음' : '가격조정 조항 있음'; } }
+      show:function(v){ return v.fixed ? '고정가 · 조정 없음' : '가격조정 조항 있음'; } },
+    // ---- 견적 조건 (정보용 · 점수에 넣지 않음) ----
+    { x: true, noCtx: true, k:'perfSecurity', g:'xq', label:'이행보증', en:'Performance security',
+      kw:/performance (?:security|bond|guarantee)|contract performance (?:guarantee|bond)|security for (?:the )?(?:due )?performance/i,
+      skip:/past performance|performance (?:guarantee|guaranteed) (?:value|values|losses|figures|data|particulars|test)|guaranteed performance/i,
+      parse:function(s){
+        var ki = s.search(/performance (?:security|bond|guarantee)|contract performance|security for (?:the )?(?:due )?performance/i); if(ki > 0) s = s.slice(ki);
+        var m = s.match(/(\d{1,3}(?:\.\d{1,2})?)\s*(?:%|percent\b|per cent\b)/i), pct = m ? +m[1] : null;
+        if(pct == null && /one hundred percent|full (?:contract )?(?:amount|value)/i.test(s)) pct = 100;
+        if(pct == null){ var w = s.match(/\b(five|ten|fifteen|twenty|thirty)\s*(?:percent|per cent)/i); if(w) pct = { five: 5, ten: 10, fifteen: 15, twenty: 20, thirty: 30 }[w[1].toLowerCase()]; }
+        if(pct != null && (pct < 1 || pct > 100)) pct = null;
+        var a = pct == null ? s.match(new RegExp(CUR + '[.\\s]?\\s?([\\d,]{4,}(?:\\.\\d+)?)', 'i')) : null;
+        var valid = (s.match(/(?:valid|validity)[^.]{0,60}?(\d{1,3})\s*days? (?:after|beyond|from)[^.]{0,40}?(warranty|defects|guarantee|completion|delivery|commissioning|acceptance)/i) || [])[2] || null;
+        return { pct: pct, amt: a ? money(a[2]) : null, cur: a ? curCode(a[1]) : null, valid: valid };
+      },
+      rank:function(v){ return v.pct != null || v.amt != null ? 2 : 1; },
+      edit:function(s){ if(/^(?:없음|불필요|해당 ?없음|요구 ?없음|no|none|not required|n\/a)$/i.test(s.trim())) return { none: true }; var n = nums(s), c = s.match(new RegExp(CUR, 'i')); return n.length ? { pct: n[0] <= 100 && !c ? n[0] : null, amt: n[0] > 100 || c ? n[0] : null, cur: n[0] > 100 || c ? (c ? curCode(c[1]) : 'USD') : null } : { pct: null }; },
+      show:function(v){ return v.none ? '요구 없음' : v.pct != null ? '계약금액의 ' + v.pct + '%' + (v.valid ? ' · 보증기간 종료 후까지 유지' : '') : v.amt != null ? fmtMoney(v.cur, v.amt) : '요구 있음 · 금액 확인 필요'; } },
+    { x: true, noCtx: true, k:'bidValidity', g:'xq', label:'입찰 유효기간', en:'Bid validity', unit:'일',
+      kw:/bid validity|validity of (?:the )?(?:bids?|tenders?|offers?|proposals?|quotations?)|(?:bids?|tenders?|offers?|proposals?|quotations?|prices?)\s+(?:shall|must|will|should)\s+(?:remain\s+|be\s+)?valid|(?:offer|bid|tender|proposal|quotation) validity|valid(?:ity)? (?:period )?for (?:acceptance|a period)/i,
+      skip:/bid security|bid bond|tender security|bid[- ]securing|performance (?:security|bond)|guarantee shall|warranty|letter of credit|insurance/i,
+      parse:function(s){
+        var m = s.match(/(\d{2,3})\s*\(?[a-z\- ]*\)?\s*(?:calendar\s+)?days?\b/i), d = m ? +m[1] : null;
+        if(d == null){ var mm = s.match(/(\d{1,2}|three|four|six|twelve)\s*\(?\w*\)?\s*months?\b/i); if(mm) d = (/^\d/.test(mm[1]) ? +mm[1] : { three: 3, four: 4, six: 6, twelve: 12 }[mm[1].toLowerCase()]) * 30; }
+        if(d == null){ var w = s.match(/\b(sixty|ninety|one hundred (?:and )?twenty|one hundred (?:and )?eighty|one hundred (?:and )?fifty)\s*\(?\d*\)?\s*days?/i); if(w) d = /sixty/i.test(w[1]) ? 60 : /ninety/i.test(w[1]) ? 90 : /twenty/i.test(w[1]) ? 120 : /fifty/i.test(w[1]) ? 150 : 180; }
+        return d && d >= 30 && d <= 365 ? { days: d } : null;
+      },
+      edit:function(s){ var n = nums(s); return n.length ? { days: /개월|month/i.test(s) ? n[0] * 30 : n[0] } : null; },
+      show:function(v){ return v.days + '일'; } },
+    { x: true, k:'inspection', g:'xq', need:/tests?\b|testing|\bFAT\b|factory|manufactur|premises|supplier'?s works|contractor'?s works/i, more:function(v){ return v.cost == null; }, ctxOk:/\bcosts?\b|borne|expenses?|travel|air ?fare|lodging|boarding|per diem/i, better:function(a, b){ return (a.cost ? 1 : 0) + (a.persons ? 1 : 0) > (b.cost ? 1 : 0) + (b.persons ? 1 : 0); }, label:'공장 입회시험', en:'Factory inspection / witness testing',
+      kw:/\bwitness(?:ed|ing)?\b[^.]{0,80}\b(?:tests?|testing|inspection|FAT)\b|\b(?:tests?|testing|inspection|FAT)\b[^.]{0,80}\bwitness|factory acceptance tests?|(?:purchaser|employer|owner|client|buyer)'?s? (?:representatives?|inspectors?|engineers?|officials?)[^.]{0,60}\b(?:witness|attend|inspect)/i,
+      skip:/witness(?:es)? (?:whereof|thereof)|in the presence of (?:two )?witnesses|signature of witness|notar|type tests?[^.]{0,80}witness|witness\w*[^.]{0,50}(?:independent|accredited|laborator|KEMA|CESI|KERI|third[- ]party)|test (?:reports?|certificates?)[^.]{0,40}witness/i,
+      parse:function(s){
+        var pm = s.match(/\b(\d{1,2}|one|two|three|four|five|six)\s*\(?\d*\)?\s*(?:of (?:the |its )?[\w’']+\s+)?(?:persons?|people|engineers?|representatives?|inspectors?|officials?|officers?|members?)/i), n = pm ? (/^\d/.test(pm[1]) ? +pm[1] : WORDNUM[pm[1].toLowerCase()]) : null;
+        var cost = /(?:borne|paid|met|covered|be at the (?:cost|expense)) by the (?:supplier|contractor|bidder|manufacturer|vendor|seller)|(?:at|to) the (?:supplier|contractor|bidder|manufacturer|vendor|seller)'?s? (?:own )?(?:cost|expense|account)|cost of (?:travel|air fare|airfare|boarding|lodging)[^.]{0,80}(?:included|supplier|contractor|bidder)|(?:shall|should) be included in the (?:bid|tender|offer) price/i.test(s) ? 'supplier' : /(?:borne|paid|met) by the (?:purchaser|employer|owner|client)|(?:purchaser|employer|owner|client)'?s? (?:own )?(?:cost|expense|account)/i.test(s) ? 'buyer' : null;
+        return { witness: true, persons: n && n <= 10 ? n : null, cost: cost, opt: /reserves? the right|\bmay\b|if (?:so )?(?:required|desired)|at (?:its|their) (?:option|discretion)/i.test(s) && !/\bshall (?:be )?witness|\bshall attend/i.test(s) };
+      },
+      rank:function(v){ return (v.persons ? 1 : 0) + (v.cost ? 1 : 0); },
+      edit:function(s){ if(/^(?:없음|불필요|해당 ?없음|요구 ?없음|no|none|not required|n\/a)$/i.test(s.trim())) return { none: true }; var n = nums(s); return { witness: true, persons: n.length ? n[0] : null, cost: /공급자|자사|supplier|우리/i.test(s) ? 'supplier' : /발주처|buyer|purchaser/i.test(s) ? 'buyer' : null }; },
+      show:function(v){ return v.none ? '입회 없음' : (v.opt ? '발주처 입회 가능' : '발주처 입회') + (v.persons ? ' · ' + v.persons + '명' : '') + (v.cost === 'supplier' ? ' · 출장비 공급자 부담' : v.cost === 'buyer' ? ' · 출장비 발주처 부담' : ' · 출장비 부담 확인'); } },
+    { x: true, noCtx: true, k:'supervision', g:'xq', need:/supplier|contractor|bidder|tenderer|manufacturer|vendor|services?\b|shall (?:be )?(?:provided|included|quoted|offered)|scope of supply|price/i, label:'설치 감독 · 시운전', en:'Installation supervision / commissioning',
+      kw:/supervis\w*[^.]{0,40}\b(?:erection|installation|commissioning|assembly|site tests?)|(?:erection|installation|commissioning|site)\s+(?:and commissioning\s+)?supervis|commissioning engineers?|(?:service|services) of (?:an? |the )?(?:supervisor|engineer|technician|specialist)s?[^.]{0,60}(?:site|erection|installation|commissioning)|(?:the )?(?:supplier|contractor|bidder|manufacturer) shall (?:depute|deploy|provide|send)[^.]{0,60}(?:engineer|supervisor|technician|specialist)/i,
+      skip:/experience|similar (?:contracts?|works?|projects?)|completed|track record|references?\b|turnover|in the last \d|past \d/i,
+      parse:function(s){
+        var d = s.match(/(\d{1,3})\s*\(?\w*\)?\s*(?:man[- ]?days?|working days?|days?)/i);
+        return { sup: true, days: d && +d[1] >= 2 && +d[1] <= 180 ? +d[1] : null, comm: /commission/i.test(s) };
+      },
+      rank:function(v){ return 1 + (v.days ? 2 : 0) + (v.comm ? 1 : 0); },
+      edit:function(s){ if(/^(?:없음|불필요|해당 ?없음|요구 ?없음|no|none|not required|n\/a)$/i.test(s.trim())) return { none: true }; var n = nums(s); return { sup: true, days: n.length ? n[0] : null, comm: true }; },
+      show:function(v){ return v.none ? '요구 없음' : (v.comm ? '설치 · 시운전 감독' : '설치 감독') + ' 엔지니어 파견' + (v.days ? ' · ' + v.days + '일' : ''); } },
+    { x: true, noCtx: true, k:'spares', g:'xq', label:'예비품', en:'Spare parts',
+      kw:/\bspare(?:s| parts?)\b/i,
+      skip:/spare (?:capacity|bay|feeder|terminal|contacts?|cores?|ways?|space|room|time)|experience/i,
+      parse:function(s){
+        var mand0 = /mandatory|essential spares|shall (?:be )?(?:supply|supplied|furnish|furnished|provide|provided|include|included|quote|quoted)|(?:required|requested) to (?:supply|quote)|(?:list|schedule) of (?:mandatory|essential)|shall form part of|included in the (?:bid|tender|offer|contract) price/i.test(s);
+        var rec = /recommended|optional/i.test(s), mand = /mandatory|essential spares/i.test(s) || (mand0 && !rec), y = s.match(/(\d{1,2}|two|three|five)\s*\(?\w*\)?\s*years?'?\s*(?:of )?(?:operation|service)/i);
+        if(!mand && !rec) return null;
+        return { mand: mand, rec: rec && !mand, years: y ? (/^\d/.test(y[1]) ? +y[1] : WORDNUM[y[1].toLowerCase()]) : null };
+      },
+      rank:function(v){ return v.mand ? 2 : 1; },
+      edit:function(s){ if(/^(?:없음|불필요|해당 ?없음|요구 ?없음|no|none|not required|n\/a)$/i.test(s.trim())) return { none: true }; return { mand: !/권장|recommend/i.test(s), rec: /권장|recommend/i.test(s), years: null }; },
+      show:function(v){ return v.none ? '요구 없음' : v.mand ? '필수 예비품 공급 (목록 확인)' : '권장 예비품 목록 · 가격 제출' + (v.years ? ' (' + v.years + '년 운전용)' : ''); } }
   ];
   var FMAP = {}; FIELDS.forEach(function(f){ FMAP[f.k] = f; });
 
@@ -1325,7 +1514,7 @@ var BL = (function(){
   function editValue(k, input){
     var def = FMAP[k]; var s = String(input || '').replace(/[−–—]/g, '-').trim(); if(!s) return null;
     if(/^(?:capacity|impedance|delivery|warranty|bil|noise|ld|quantity|bidSecurity|experience|lossCap|tempRise|frequency)$/.test(k) && /(?:^|[^\d\/±+])-\s*\d/.test(s)) return null;
-    if(def.type === 'text') return k === 'currency' ? def.edit(s) : { text: s };
+    if(def.type === 'text'){ if(k !== 'currency' && !/[A-Za-z0-9\uAC00-\uD7A3]{2,}|[A-Za-z0-9\uAC00-\uD7A3]\s*[A-Za-z0-9\uAC00-\uD7A3]/.test(s)) return null; return k === 'currency' ? def.edit(s) : { text: s }; }
     if(def.type === 'date'){ var d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : findDate(s); return d ? { date: d } : null; }
     var v = def.edit ? def.edit(s) : def.parse(s);
     if(v && def.ok){ try { if(!def.ok(v)) return null; } catch(e){ return null; } }
@@ -1339,7 +1528,7 @@ var BL = (function(){
     return v;
   }
 
-  var NO_STD = { incoterms: 1, ld: 1, payment: 1, priceAdj: 1 };
+  var NO_STD = { incoterms: 1, ld: 1, payment: 1, priceAdj: 1, perfSecurity: 1, bidValidity: 1, inspection: 1, supervision: 1, spares: 1 };
   var NO_ASK = { ambient: 1 };
   function stdText(k, std){
     if(!std) return '-';
@@ -1467,8 +1656,8 @@ var BL = (function(){
       case 'iso': return !v.required || std.iso ? { st: 'ok' } : { st: 'no', note: '인증 미보유 · 결격', ko: true };
       case 'localAgent': return !v.required || std.agent ? { st: 'ok' } : { st: 'adj', note: '제출 전 대리인 지정 필요' };
       case 'delivery': {
-        var site = siteDelivery(all), tr = site ? (std.transit || 8) : 0, need = std.delivery + tr, it = all && all.incoterms ? all.incoterms.v.term : '';
-        var basis = site ? ' (현장 도착 기준 · 공장 ' + std.delivery + '주 + 운송 ' + tr + '주' + (it === 'FOB' ? ' · 미국식 FOB Destination' : '') + ')' : /^(CIF|CFR|FOB|FAS|FCA|CPT|CIP)$/.test(it) ? ' (' + it + ' 선적 · 인도 기준 · 공장 출하 후 선적까지 포함 확인)' : ' (공장 출하 기준)';
+        var site = siteDelivery(all) || !!v.completion, tr = site ? (std.transit || 8) : 0, need = std.delivery + tr, it = all && all.incoterms ? all.incoterms.v.term : '';
+        var basis = v.completion ? ' (계약 기간 안에 설치까지 끝내야 해서 실제 납품은 더 빨라야 함 · 공장 ' + std.delivery + '주 + 운송 ' + tr + '주 기준)' : site ? ' (현장 도착 기준 · 공장 ' + std.delivery + '주 + 운송 ' + tr + '주' + (it === 'FOB' ? ' · 미국식 FOB Destination' : '') + ')' : /^(CIF|CFR|FOB|FAS|FCA|CPT|CIP)$/.test(it) ? ' (' + it + ' 선적 · 인도 기준 · 공장 출하 후 선적까지 포함 확인)' : ' (공장 출하 기준)';
         if(v.bidder) return { st: 'info', note: '입찰자가 납기 제시 · 자사 ' + need + '주' + basis };
         var wks = v.weeks != null ? v.weeks : Math.floor(dday(v.date) / 7); if(wks < 0) return { st: 'info', note: '지정일 경과' };
         var g = need - wks; return g <= 0 ? { st: 'ok', note: '여유 ' + (-g) + '주' + basis } : g <= 12 ? { st: 'adj', note: g + '주 단축 필요' + basis } : { st: 'no', note: g + '주 단축 · 대응 어려움' + basis };
@@ -1482,6 +1671,14 @@ var BL = (function(){
   }
 
   var VAL = { ok: 1, adj: 0.5, ask: 0.4, no: 0 };
+  // 견적 조건(정보용) 항목의 짧은 설명 · 판정 점수에는 넣지 않아요
+  var XNOTE = {
+    perfSecurity: function(v){ return v.none ? '' : v.pct >= 100 ? '계약금액 전액 보증(미국식 Performance Bond) · 보증보험 비용 확인' : v.pct != null && v.pct > 10 ? '일반적인 10%보다 높아요 · 은행 보증 한도 확인' : '낙찰 후 은행 보증서 발급 · 보증 한도 확인'; },
+    bidValidity: function(v){ return v.days > 120 ? '유효기간이 길어 원자재 가격 변동 위험이 커요' : '이 기간 동안 가격 유지'; },
+    inspection: function(v){ return v.none ? '' : v.cost === 'supplier' ? '출장비를 견적에 포함' : '출장비 부담 주체 확인'; },
+    supervision: function(v){ return v.none ? '' : '엔지니어 파견비를 견적에 포함'; },
+    spares: function(v){ return v.none ? '' : v.mand ? '예비품 가격을 견적에 포함' : '별도 가격으로 제출'; }
+  };
   var NONTX = { reactor: 1, switchgear: 1, cable: 1 };
   function productKind(pages, fields){
     var raw = (pages || []).slice(0, 6).map(function(p){ return p.text; }).join('\n');
@@ -1512,6 +1709,7 @@ var BL = (function(){
       if(def.k === 'lossCap' && !v) c = { st: 'info', note: '평가 기준 미기재' };
       if(NO_ASK[def.k] && !v) c = { st: 'info', note: '미기재 · IEC 표준 사용 조건 가정' };
       if((def.k === 'iso' || def.k === 'localAgent') && !v) c = { st: 'info', note: '언급 없음 (요구 없음으로 간주)' };
+      if(def.x) c = v ? { st: 'info', note: XNOTE[def.k] ? XNOTE[def.k](v) : '' } : { st: 'info', note: '언급 없음 · 계약 조건서에서 확인' };
       if(kind === 'single' && def.k === 'vector' && std) c = { st: 'no', note: '단상 변압기' + (v ? ' (' + v.raw + ')' : '') + ' · 3상 표준품과 구조가 다름', major: true };
       return { def: def, f: f, v: v, c: c };
     });
@@ -1542,7 +1740,7 @@ var BL = (function(){
     }
     var verdict = NONTX[kind] && std ? 'nobid' : ko.length ? 'nobid' : newDesign ? (score >= th.review ? 'review' : 'nobid') : score >= th.bid ? 'bid' : score >= th.review ? 'review' : 'nobid';
     var closed = dl != null && dl < 0;
-    var coverage = rows.filter(function(r){ return r.v; }).length / rows.length;
+    var core31 = rows.filter(function(r){ return !r.def.x; }), coverage = core31.filter(function(r){ return r.v; }).length / core31.length;
     var lowInfo = false;
     if(!NONTX[kind] && !ko.length && !newDesign && verdict === 'nobid' && coverage < 0.7){ verdict = 'hold'; lowInfo = true; }
     var count = { ok: 0, adj: 0, no: 0, ask: 0, info: 0 };
@@ -1572,7 +1770,7 @@ var BL = (function(){
   function ref(r){ return r.f && r.f.page ? ' (page ' + r.f.page + ')' : ''; }
   var LETTER_ADJ = ['cooling','delivery','warranty','priceAdj','capacity','impedance','standard','ld','noise','tempRise','tap'];
   function letterCandidates(ev){
-    return ev.rows.filter(function(r){ return (r.c.st === 'ask' && r.def.k !== 'lossCap') || (r.c.st === 'adj' && LETTER_ADJ.indexOf(r.def.k) >= 0); });
+    return ev.rows.filter(function(r){ return (r.c.st === 'ask' && r.def.k !== 'lossCap' && r.def.k !== 'employer' && r.def.k !== 'rfpNo') || (r.c.st === 'adj' && LETTER_ADJ.indexOf(r.def.k) >= 0); });
   }
   function enTitle(an){
     var HG = /[\u3131-\uD79D]/, t = String(an.title || '').replace(/\s*외 \d+개 로트$/, '');
@@ -1598,7 +1796,7 @@ var BL = (function(){
     lines.push('');
     lines.push('We thank you for the opportunity to participate in the above tender. In preparing our bid, we respectfully request clarification on the following points:');
     lines.push('');
-    if(!items.length) lines.push('(No clarification items selected.)');
+    if(!items.length){ lines.push('(No clarification items selected.)'); lines.push(''); }
     items.forEach(function(r, i){
       var t = r.spec ? 'Technical Specification — The documents available to us do not include the technical specification (rated voltages, rated power, frequency and other technical particulars). We would be grateful if you could provide the complete bidding documents, including the technical specifications, schedule of requirements and price schedules.' : LETTER[r.def.k] && (r.v || r.def.k === 'ld' || r.def.k === 'bidSecurity') && (r.def.k !== 'typeTest' || r.c.st === 'ask') ? LETTER[r.def.k](r, std, an) : (titleCase(r.def.en) + ' — The bidding documents do not appear to state ' + (MISS_EN[r.def.k] || 'the ' + r.def.en.charAt(0).toLowerCase() + r.def.en.slice(1) + ' requirement') + '. Please confirm the applicable requirement.');
       lines.push((i + 1) + '. ' + t);
@@ -1622,17 +1820,23 @@ var BL = (function(){
     function add(k, t, due, why){ items.push({ k: k, t: t, due: due, why: why || '' }); }
     // internal work: before the clarification deadline while it is still open, otherwise a week before submission (never in the past)
     var tIso = iso(today0()), inner = cd && cd >= tIso ? cd : dl ? (function(){ var x = iso(new Date(new Date(dl + 'T00:00:00').getTime() - 7 * DAY)); return x < tIso ? (dl >= tIso ? tIso : dl) : x; })() : cd;
+    // 권장 내부 기한: 제출 마감 n일 전 (지난 날짜가 되면 오늘)
+    function before(n){ if(!dl) return null; var x = iso(new Date(new Date(dl + 'T00:00:00').getTime() - n * DAY)); return x < tIso ? (dl >= tIso ? tIso : dl) : x; }
+    function lead(n, why){ return (why ? why + ' · ' : '') + '권장: 마감 ' + n + '일 전'; }
     var lc = letterCandidates(ev); if(an.letterSel) lc = lc.filter(function(r){ return an.letterSel.indexOf(r.def.k) >= 0; });
     if(lc.length) add('clar', '발주처에 질의서 보내기', cd, (cd ? '' : '질의 마감일이 없어요 · 가능한 빨리 · ') + '질의 항목 ' + lc.length + '건 · ' + lc.map(function(r){ return r.def.label; }).join(', '));
     var tech = ev.rows.filter(function(r){ return r.def.g === 'tech' && (r.c.st === 'adj' || r.c.st === 'no'); });
     if(tech.length) add('design', '설계팀에 보완 검토 요청', inner, tech.map(function(r){ return r.def.label + ': ' + (r.c.note || STL_KO[r.c.st]); }).join(' / '));
-    if(f.localAgent && f.localAgent.v.required) add('agent', '현지 대리인 지정 · 등록 증빙 준비', dl, '제출 전 등록 필수');
-    if(f.bidSecurity && !f.bidSecurity.v.none) add('bond', '입찰보증금 은행 보증서 발급', dl, f.bidSecurity.v.text);
-    if(f.typeTest && f.typeTest.v.required) add('tt', '형식시험 성적서 사본 준비', dl, (f.typeTest.v.lab ? f.typeTest.v.lab + ' 또는 동등 기관' : '공인 시험기관'));
-    if(f.experience) add('exp', '납품 실적 목록 · 사용자 확인서 준비', dl, FMAP.experience.show(f.experience.v));
-    if(f.iso && f.iso.v.required) add('iso', 'ISO 9001 인증서 사본 준비', dl, '유효기간 확인');
-    add('sheet', '기술 데이터시트 · 손실 보증값 작성', dl, (std && (std.nll || std.ll) ? '보증값 무부하 ' + (std.nll || '-') + ' kW · 부하 ' + (std.ll || '-') + ' kW 기준' + (f.lossCap ? ' (평가 단가 ' + [f.lossCap.v.nl, f.lossCap.v.ll].filter(function(x){ return x != null; }).map(function(x){ return Number(x).toLocaleString('en-US'); }).join(' / ') + ' ' + f.lossCap.v.cur + '/kW)' : '') : f.lossCap ? '평가 단가 ' + FMAP.lossCap.show(f.lossCap.v) : ''));
-    add('price', '가격표 작성' + (f.currency ? ' (' + f.currency.v.code + ')' : ''), dl, f.priceAdj && f.priceAdj.v.fixed ? '고정가 계약 · 원자재 가격 위험 반영' : '');
+    if(f.localAgent && f.localAgent.v.required) add('agent', '현지 대리인 지정 · 등록 증빙 준비', before(10), lead(10, '제출 전 등록 필수'));
+    if(f.bidSecurity && !f.bidSecurity.v.none) add('bond', '입찰보증금 은행 보증서 발급', before(10), lead(10, f.bidSecurity.v.text + ' · 은행 발급 기간 감안'));
+    if(f.typeTest && f.typeTest.v.required) add('tt', '형식시험 성적서 사본 준비', before(5), lead(5, f.typeTest.v.lab ? f.typeTest.v.lab + ' 또는 동등 기관' : '공인 시험기관'));
+    if(f.experience) add('exp', '납품 실적 목록 · 사용자 확인서 준비', before(5), lead(5, FMAP.experience.show(f.experience.v)));
+    if(f.iso && f.iso.v.required) add('iso', 'ISO 9001 인증서 사본 준비', before(5), lead(5, '유효기간 확인'));
+    if(f.perfSecurity && !f.perfSecurity.v.none) add('perf', '이행보증 발급 가능 여부 · 은행 보증 한도 확인', inner, FMAP.perfSecurity.show(f.perfSecurity.v) + ' · 낙찰 후 계약 체결 때 제출');
+    if(f.bidValidity) add('valid', '입찰 유효기간 동안 가격 유지 가능한지 원가팀 확인', inner, f.bidValidity.v.days + '일' + (dl ? ' · 마감 기준 ' + fmtDate(addDays(dl, f.bidValidity.v.days)) + '까지' : ''));
+    if(f.spares && f.spares.v.mand) add('spare', '필수 예비품 목록 · 가격표 작성', before(5), lead(5, '입찰서 예비품 목록 기준'));
+    add('sheet', '기술 데이터시트 · 손실 보증값 작성', before(5), (std && (std.nll || std.ll) ? '보증값 무부하 ' + (std.nll || '-') + ' kW · 부하 ' + (std.ll || '-') + ' kW 기준' + (f.lossCap ? ' (평가 단가 ' + [f.lossCap.v.nl, f.lossCap.v.ll].filter(function(x){ return x != null; }).map(function(x){ return Number(x).toLocaleString('en-US'); }).join(' / ') + ' ' + f.lossCap.v.cur + '/kW)' : '') : f.lossCap ? '평가 단가 ' + FMAP.lossCap.show(f.lossCap.v) : ''));
+    add('price', '가격표 작성' + (f.currency ? ' (' + f.currency.v.code + ')' : ''), before(3), lead(3, f.priceAdj && f.priceAdj.v.fixed ? '고정가 계약 · 원자재 가격 위험 반영' : '내부 결재 후 확정'));
     add('approve', 'Bid/No-Bid 내부 결재', inner, '');
     add('submit', '입찰서 제출', dl, f.bidDeadline ? '' : '마감일을 문서에서 찾지 못했어요');
     return items.map(function(x, i){ x._i = i; return x; }).sort(function(a, b){ var ua = a.k === 'clar' && !a.due, ub = b.k === 'clar' && !b.due; if(ua !== ub) return ua ? -1 : 1; return a.due === b.due ? a._i - b._i : !a.due ? 1 : !b.due ? -1 : a.due < b.due ? -1 : 1; });
@@ -1672,6 +1876,8 @@ var BL = (function(){
     if(adj.length) L.push('조정 필요: ' + adj.map(function(r){ return r.def.label + ': ' + r.c.note; }).join(' / '));
     var ask = ev.rows.filter(function(r){ return r.c.st === 'ask'; });
     if(ask.length) L.push('질의 필요: ' + ask.map(function(r){ return r.def.label; }).join(', '));
+    var xq = FIELDS.filter(function(d){ return d.x && f[d.k]; }).map(function(d){ var t = d.show(f[d.k].v); return d.k === 'supervision' || d.k === 'spares' ? t : d.k === 'inspection' ? '공장 입회시험(' + t + ')' : d.label + ' ' + t; });
+    if(xq.length) L.push('견적 조건: ' + xq.join(' / '));
     var next = [];
     if(letterCandidates(ev).length) next.push('질의서 발송' + (f.clarDeadline ? '(' + ddayText(dday(f.clarDeadline.v.date)) + ')' : ''));
     if(f.localAgent && f.localAgent.v.required && std && !std.agent) next.push('현지 대리인 지정');
@@ -1687,19 +1893,19 @@ var BL = (function(){
     var P = [
       'ABC POWER AUTHORITY\nREQUEST FOR PROPOSAL\nRFP No. APA-RFP-2026-0412\nSupply of 154/22.9 kV 60 MVA Power Transformers for Riverside Substation\nIssued: ' + e(issue) + '\nEmployer: ABC Power Authority, Procurement Department\nThis Request for Proposal consists of Section 1 (Instructions to Bidders), Section 2 (Bid Data Sheet), Section 3 (Qualification Criteria), Section 4 (Technical Specifications), Section 5 (General Conditions of Contract) and Section 6 (Special Conditions of Contract).',
       'Section 1. Instructions to Bidders (ITB)\nITB 1.1 The Employer invites sealed bids from eligible manufacturers for the design, manufacture, testing, delivery and supervision of installation of two (2) power transformers.\nITB 2.1 The Employer intends to apply part of the proceeds of its capital budget to eligible payments under the contract.\nITB 5.2 Foreign bidders shall appoint a locally registered agent prior to bid submission. Evidence of registration shall be attached to the bid.\nITB 6.1 Bidders shall examine all instructions, forms, terms and specifications in the bidding documents.',
-      'Section 2. Bid Data Sheet\nITB 8.1 Requests for clarification must be received by the Employer no later than ' + e(clar) + '.\nITB 14.2 Bid prices shall be quoted in US Dollars (USD).\nITB 19.1 A Bid Security of 2% of the bid price shall be furnished in the form of an unconditional bank guarantee.\nITB 22.1 The deadline for bid submission is ' + e(dl) + ', 14:00 local time.\nITB 24.3 Delivery to site shall be completed within 66 weeks from contract effectiveness. Partial shipments are not allowed.\nITB 24.4 The delivery term is DAP Riverside Substation site (Incoterms 2020).\nITB 35.2 For evaluation, no-load losses will be capitalised at USD 6,500 per kW and load losses at USD 1,800 per kW.',
+      'Section 2. Bid Data Sheet\nITB 8.1 Requests for clarification must be received by the Employer no later than ' + e(clar) + '.\nITB 14.2 Bid prices shall be quoted in US Dollars (USD).\nITB 18.1 Bids shall remain valid for 120 days after the deadline for bid submission.\nITB 19.1 A Bid Security of 2% of the bid price shall be furnished in the form of an unconditional bank guarantee.\nITB 22.1 The deadline for bid submission is ' + e(dl) + ', 14:00 local time.\nITB 24.3 Delivery to site shall be completed within 66 weeks from contract effectiveness. Partial shipments are not allowed.\nITB 24.4 The delivery term is DAP Riverside Substation site (Incoterms 2020).\nITB 35.2 For evaluation, no-load losses will be capitalised at USD 6,500 per kW and load losses at USD 1,800 per kW.',
       'Section 3. Qualification Criteria\nITB 12.3 Bidders shall submit type test reports, including the dynamic short-circuit withstand test, issued by KEMA or an equivalent independent laboratory for a transformer of the same or higher rating. Reports shall be no older than ten years.\nITB 12.4 The manufacturer shall have supplied at least three (3) transformers of similar rating within the last five (5) years, with satisfactory operation certificates from the end users.\nITB 12.5 The manufacturer shall hold a valid ISO 9001 quality management certificate.',
       'Section 4. Technical Specifications\n4.1 Rating. The transformer shall be designed for continuous operation and shall have a rated voltage of 154/22.9 kV, three phase, 60 Hz. The rated power shall be 60 MVA at the final cooling stage.\nThe transformers shall be designed, manufactured and tested in accordance with the IEC 60076 series.',
       '4.2 Insulating medium. The transformer shall be oil-immersed, filled with mineral insulating oil complying with IEC 60296.\n4.3 Cooling. Cooling equipment shall include detachable radiators and fans. Cooling method shall be ONAN/ONAF.\n4.4 Insulation levels. Lightning impulse withstand voltage (BIL) of the HV winding shall be 650 kV peak.\n4.5 The short-circuit impedance at principal tap shall be 12.5 % with IEC tolerance.',
       '4.6 Losses. No-load loss and load loss shall be guaranteed in the Technical Data Sheet and will be evaluated as stated in the Bid Data Sheet.\n4.7 On-load tap changer. An on-load tap changer shall be provided on the HV winding with a tapping range of +/-10 % and 17 tap positions.\n4.8 Noise level shall not exceed 70 dB(A) at ONAF rating.\n4.9 Vector group shall be YNyn0(d1), with a stabilizing tertiary winding.\n4.10 Temperature rise limits shall be: top oil 60 K and average winding 65 K above a maximum ambient temperature of 40 °C. The site altitude does not exceed 1000 m.',
-      'Section 5. General Conditions of Contract (GCC)\nGCC 3.1 The Supplier shall provide supervision of installation and commissioning at site.\nGCC 7.2 Factory acceptance tests shall be witnessed by the Employer’s representatives.',
-      'Section 6. Special Conditions of Contract (SCC)\nSCC 16.1 Payment shall be made by irrevocable Letter of Credit: 10% advance against advance payment guarantee, 80% against shipping documents and 10% after commissioning.\nSCC 18.2 The contract price shall be firm and fixed and shall not be subject to price adjustment.\nSCC 25.1 Liquidated damages for delay in delivery shall apply as stated in the Contract Agreement.',
-      'SCC 27.1 The warranty period shall be 60 months from commissioning. The Supplier shall replace defective parts at its own cost within the warranty period.\nSCC 30.1 The contract shall be governed by the laws of the Employer’s country.'
+      'Section 5. General Conditions of Contract (GCC)\nGCC 3.1 The Supplier shall provide supervision of installation and commissioning at site.\nGCC 7.2 Factory acceptance tests shall be witnessed by two (2) of the Employer’s representatives. Travel and accommodation costs shall be borne by the Supplier.',
+      'Section 6. Special Conditions of Contract (SCC)\nSCC 16.1 Payment shall be made by irrevocable Letter of Credit: 10% advance against advance payment guarantee, 80% against shipping documents and 10% after commissioning.\nSCC 17.1 The Performance Security shall be ten percent (10%) of the Contract Price.\nSCC 18.2 The contract price shall be firm and fixed and shall not be subject to price adjustment.\nSCC 25.1 Liquidated damages for delay in delivery shall apply as stated in the Contract Agreement.',
+      'SCC 27.1 The warranty period shall be 60 months from commissioning. The Supplier shall replace defective parts at its own cost within the warranty period.\nSCC 28.1 Mandatory spare parts as listed in the Price Schedule shall be included in the bid price.\nSCC 30.1 The contract shall be governed by the laws of the Employer’s country.'
     ];
     return P.map(function(text, i){ return { n: i + 1, text: normPage(text) }; });
   }
 
-  return { enTitle: enTitle, lotsOf: lotsOf, lotText: lotText, NONTX: NONTX, FIELDS: FIELDS, FMAP: FMAP, GROUPS: GROUPS, NO_STD: NO_STD, STL_KO: STL_KO, extract: extract, editValue: editValue, compare: compare, stdText: stdText, evaluate: evaluate,
+  return { addDays: addDays, siteDelivery: siteDelivery, enTitle: enTitle, lotsOf: lotsOf, lotText: lotText, NONTX: NONTX, FIELDS: FIELDS, CORE_N: FIELDS.filter(function(f){ return !f.x; }).length, FMAP: FMAP, GROUPS: GROUPS, NO_STD: NO_STD, STL_KO: STL_KO, extract: extract, editValue: editValue, compare: compare, stdText: stdText, evaluate: evaluate,
     letterCandidates: letterCandidates, lossCost: lossCost, specLine: specLine, buildLetter: buildLetter, checklist: checklist, brief: brief, sampleRFP: sampleRFP, productKind: productKind, normPage: normPage, sentences: sentences, findQuote: findQuote,
     dday: dday, ddayText: ddayText, fmtDate: fmtDate, findDate: findDate, iso: iso, today0: today0 };
 })();
@@ -1751,8 +1957,10 @@ settings.weights = Object.assign({}, DEFAULT_SETTINGS.weights, settings.weights 
 settings.thresholds = Object.assign({}, DEFAULT_SETTINGS.thresholds, settings.thresholds || {});
 if(!Array.isArray(stds) || !stds.length) stds = JSON.parse(JSON.stringify(DEFAULT_STDS));
 try { fixStdRefs(); } catch(e){}
+// 예전에 저장된 분석에도 새로 추가된 견적 조건 항목(이행보증 · 입찰 유효기간 · 공장 입회시험 · 설치 감독 · 예비품)을 원문에서 찾아 채워요
+try { var xqN = 0; analyses.forEach(function(a){ if(!a || a.xq || !a.fields || !Array.isArray(a.pages) || !a.pages.length) return; if(a.sample && a.source === 'sample') return; var nf = BL.extract(a.pages, { lot: a.lot || 0 }); BL.FIELDS.forEach(function(d){ if(d.x && !a.fields[d.k] && nf[d.k]) a.fields[d.k] = nf[d.k]; }); a.xq = 1; xqN++; }); if(xqN) LS.set('bl.analyses', analyses); } catch(e){}
 // keep the demo sample's dates current: a returning visitor should not find the sample past its deadline
-try { var smpRef = 0; analyses.forEach(function(a){ if(!a.sample || a.source !== 'sample') return; var cd = a.fields.clarDeadline && a.fields.clarDeadline.v.date; if(!cd || BL.dday(cd) >= 1) return; var pages = BL.sampleRFP(), nf = BL.extract(pages); Object.keys(a.fields).forEach(function(k){ if(a.fields[k] && a.fields[k].by === 'manual' && !/Deadline$/.test(k)) nf[k] = a.fields[k]; }); a.pages = pages; a.fields = nf; a.done = {}; smpRef++; }); if(smpRef) LS.set('bl.analyses', analyses); } catch(e){}
+try { var smpRef = 0; analyses.forEach(function(a){ if(!a.sample || a.source !== 'sample') return; var cd = a.fields.clarDeadline && a.fields.clarDeadline.v.date; if(cd && BL.dday(cd) >= 1 && a.xq) return; var pages = BL.sampleRFP(), nf = BL.extract(pages); Object.keys(a.fields).forEach(function(k){ if(a.fields[k] && a.fields[k].by === 'manual' && !/Deadline$/.test(k)) nf[k] = a.fields[k]; }); if(!cd || BL.dday(cd) < 1) a.done = {}; a.pages = pages; a.fields = nf; a.xq = 1; smpRef++; }); if(smpRef) LS.set('bl.analyses', analyses); } catch(e){}
 settings.profile = Object.assign({}, DEFAULT_SETTINGS.profile, settings.profile || {});
 if(!stds.length) stds = JSON.parse(JSON.stringify(DEFAULT_STDS));
 stds = stds.filter(function(x){ return !(x.example && x.id === 'std-229-10'); }).map(function(x){ var d = DEFAULT_STDS.filter(function(y){ return y.id === x.id; })[0]; return x.example && d ? JSON.parse(JSON.stringify(d)) : x; });
@@ -1787,7 +1995,7 @@ function pageLabel(an, n){
 function shortName(a){ return a.fields.rfpNo ? a.fields.rfpNo.v.text : a.name; }
 function guessTitle(pages){
   var lines = [];
-  pages.slice(0, 2).forEach(function(p){ String(p.text || '').split('\n').slice(0, 60).forEach(function(l){ l = l.trim(); if(l.length > 12 && l.length < 140) lines.push(l); }); });
+  pages.slice(0, 2).forEach(function(p){ String(p.text || '').split('\n').slice(0, 60).forEach(function(l){ l = l.trim(); if(l.length > 12 && l.length < 260) lines.push(l); }); });
   var best = null, bs = -99;
   lines.forEach(function(l, i){
     var t = l, sc = 0, lab = l.match(/^([A-Za-z][A-Za-z .\/]{1,28}):\s+(.+)$/);
@@ -1803,6 +2011,7 @@ function guessTitle(pages){
     if(sc > bs){ bs = sc; best = t; }
   });
   var out = (best || '').trim().replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2').replace(/[.;:]\s*$/, '');
+  if(out.length > 130){ var cut = out.slice(0, 130), sp = Math.max(cut.lastIndexOf(' for '), cut.lastIndexOf(' at '), cut.lastIndexOf(' in ')); out = (sp > 60 ? cut.slice(0, sp) : cut.slice(0, cut.lastIndexOf(' '))).replace(/[,\s]+$/, '') + ' …'; }
   var LH = /^\s*(?:\(?[a-z0-9]{1,2}[.)]\s*)?(?:LOT|PACKAGE)[\s\-]*(?:NO\.?\s*)?(?:\d{1,2}|[A-H]|[IVX]{1,4})\b\s*[:.\-–)]?\s*/i;
   var lots = BL.lotsOf(pages); if(lots.length >= 2 && LH.test(out)) out = out.replace(LH, '');
   return out;
@@ -1879,13 +2088,16 @@ function renderIntro(){
     '<div class="center"><p class="eyebrow">주요 기능</p><h2 class="h2">읽는 일은 BidLens가,<br>결정은 담당자가</h2><p class="sub">로그인하면 아래 기능을 모두 바로 써볼 수 있어요. 샘플 입찰서도 준비되어 있습니다.</p></div>' +
     '<div class="grid3">' +
       feat('<path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>', 'PDF 여러 개 한 번에 분석', 'RFP 본문, 기술 사양서, 계약 조건서를 함께 올리면 하나의 입찰로 묶어 읽어요. 텍스트 붙여넣기도 됩니다.', '새 분석') +
-      feat('<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path>', '핵심 규격 ' + BL.FIELDS.length + '개 항목 추출', '마감일, 전압비, 용량, 결선, 냉각 방식, 온도상승, LI(BIL), %Z, 탭 절환기, 소음, 손실 평가 단가, 형식시험, 납기, 지체상금까지 자동으로 찾습니다.', '규격 비교') +
+      feat('<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path>', '핵심 규격 ' + BL.CORE_N + '개 항목 추출', '마감일, 전압비, 용량, 결선, 냉각 방식, 온도상승, LI(BIL), %Z, 탭 절환기, 소음, 손실 평가 단가, 형식시험, 납기, 지체상금까지 자동으로 찾습니다.', '규격 비교') +
       feat('<circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path>', '원문 근거 · 다른 후보 값', '모든 값에 페이지와 원문 문장이 붙고, 문서에 값이 여러 번 나오면 후보를 보여줘 바로 바꿀 수 있어요.', '원문 근거') +
       feat('<path d="M7 4v16M17 4v16M3 9h8M13 15h8"></path>', '자사 표준품 비교', '등록한 표준품과 항목별로 대조해 일치 · 조정 필요 · 불일치 · 질의 필요로 판정하고, 자사 손실 보증값으로 손실 평가 가산액까지 계산합니다.', '자사 표준품') +
       feat('<path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path>', '결격 사유 · 스코어카드', '성적서, 실적, ISO, 마감 경과를 먼저 거르고 가중치를 조정할 수 있는 점수로 참여 여부를 제안합니다.', '요약') +
       feat('<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path>', '영문 질의서 초안', '미기재 · 조정 항목을 골라 발주처에 보낼 Clarification 레터를 만들고 복사하거나 저장합니다.', '질의서') +
       feat('<path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>', '제출 준비 체크리스트', '보증서, 성적서, 실적 증명, 질의서 발송 같은 할 일을 마감일과 함께 자동으로 만들어 진행 상황을 관리합니다.', '제출 준비') +
       feat('<path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path>', '보고용 요약 · 엑셀 내보내기', '판정 · 마감 · 결격 사유를 메신저에 붙여넣을 요약으로 복사하고, 비교표 · 체크리스트 · 질의서를 엑셀로 내려받습니다.', '요약 · 내보내기') +
+      feat('<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h2M12 18h4"></path>', '견적 준비 · 견적 조건', '규격 · 인도 조건 · 이행보증 · 입찰 유효기간 · 공장 입회시험 · 예비품을 설계 · 물류 · 재무 · 영업별 체크리스트로 나누고, 원가팀에 보낼 견적 요청 메모를 만듭니다.', '견적 준비') +
+      feat('<path d="M4 5h11l5 5v9H4z"></path><path d="M15 5v5h5M8 14l2 2 4-4"></path>', '실제 공개 입찰서로 체험', '미국 Tacoma Power · 네팔 전력청(세계은행) · 피지 전력청의 공개 입찰서 발췌본을 바로 분석해 실제 문서에서 어떻게 읽는지 확인할 수 있어요.', '새 분석') +
+      feat('<circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path>', '검토 시간 · 정확도 기록', '직접 검토한 시간과 BidLens로 검토한 시간을 적어 비교하고, 사람이 고친 값을 모아 실제 문서 기준 정확도를 기록합니다.', '요약 · 설정') +
       feat('<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>', '해외 전력 입찰 공고 모아보기', '세계은행 · EU 공공조달의 변압기 · 변전소 · 송배전 입찰을 마감 순으로 모아 보고, 공고를 바로 분석하거나 입찰 일정에 추가합니다.', '해외 공고') +
     '</div>' +
   '</div></section>' +
@@ -1914,7 +2126,7 @@ function renderIntro(){
   '</div></section>' +
 
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="proof">' +
-    '<div><p class="pv">' + BL.FIELDS.length + '개</p><p class="pl">추출 항목<br><span>전압 · 결선 · LI · %Z · 손실 · 납기 · LD</span></p></div>' +
+    '<div><p class="pv">' + BL.CORE_N + '개</p><p class="pl">추출 항목<br><span>전압 · 결선 · LI · %Z · 손실 · 납기 · LD</span></p></div>' +
     '<div><p class="pv">82건</p><p class="pl">자체 시험 입찰서<br><span>변압기 · 리액터 40여 종 · 값 1,853개 대조</span></p></div>' +
     '<div><p class="pv">52건</p><p class="pl">실제 해외 공고 발췌 점검<br><span>미국 · 유럽 · 남아시아 · 아프리카 · 중동 · 중남미</span></p></div>' +
     '<div><p class="pv">IEC · IEEE</p><p class="pl">판정 기준<br><span>Um 등급 · LI 표 · %Z 허용차</span></p></div>' +
@@ -1931,7 +2143,7 @@ function renderIntro(){
   '<section class="sec"><div class="wrap">' +
     '<p class="eyebrow">로드맵</p><h2 class="h2" style="margin-bottom:48px">입찰 영업 전 과정으로 확장합니다</h2>' +
     '<div class="roadmap">' +
-      '<div class="now"><p class="w">지금</p><h3>RFP 규격 추출 · 판정</h3><p>입찰서를 읽고 참여 여부를 판단</p></div>' +
+      '<div class="now"><p class="w">지금</p><h3>규격 추출 · 판정 · 견적 준비</h3><p>입찰서를 읽고 참여 여부를 판단, 견적에 넣을 조건까지 정리</p></div>' +
       '<div><p class="w">다음</p><h3>스펙 체커</h3><p>자사 제안서와 RFP 요구 조건을 문장 단위로 대조</p></div>' +
       '<div><p class="w">계획</p><h3>원자재 에스컬레이션 견적</h3><p>구리 · 방향성 전기강판 · 절연유 시세에 연동한 단가 조정</p></div>' +
       '<div><p class="w">계획</p><h3>손실 LCC 리포트</h3><p>손실 평가액으로 생애주기비용 비교</p></div>' +
@@ -1945,6 +2157,7 @@ function renderIntro(){
       '<details><summary>업로드한 파일은 어디에 저장되나요?</summary><p>PDF는 서버로 보내지 않고 지금 쓰는 브라우저 안에서 읽어요. 분석 결과도 이 브라우저에만 저장됩니다. Claude 앱 안에서 AI 보완이나 스캔 인식을 쓸 때만 해당 텍스트나 페이지 이미지가 Claude로 전달돼요.</p></details>' +
       '<details><summary>추출 결과를 믿어도 되나요?</summary><p>모든 값에 원문 페이지와 문장을 함께 보여주고, 같은 항목이 여러 번 나오면 다른 후보 값도 보여줘요. 잘못 읽은 값은 직접 고치면 판정이 다시 계산됩니다. 최종 결정은 담당자가 합니다.</p></details>' +
       '<details><summary>나라마다 표기가 다른데 다 읽나요?</summary><p>미국 · 유럽 · 중남미 · 중동 · 남아시아 · 아프리카 · 태평양 전력청의 실제 입찰 공고 52건으로 점검했어요(숫자 사양 정확도 약 97%). "115,000 volts", "40,000 kVA", "OA/FA/FA", "F.O.B.", 3/13/2026 같은 미국식 표기, 인도식 "Rs. 1,61,000"과 "F.O.R. Destination", "$7,500 per kW" · "£2,049/kW" 손실 평가, 세계은행 · ADB 표준 입찰서의 Bid Data Sheet 문형, "제출 마감 21일 전" 같은 상대 날짜도 읽어요. 마감이 지난 공고는 "마감 지난 공고"로 따로 표시해요.</p></details>' +
+      '<details><summary>견적 금액도 계산해 주나요?</summary><p>아니요. 견적 준비 탭은 입찰서에서 찾은 규격 · 인도 조건 · 이행보증 · 입찰 유효기간 · 공장 입회시험 · 예비품 같은 조건을 부서별로 정리하고, 원가팀 · 물류팀에 보낼 요청 메모를 만들어요. 금액은 손실 평가 가산액만 계산하고, 제품 원가와 운송비는 담당 부서가 산정합니다.</p></details>' +
       '<details><summary>자사 표준품은 어떻게 등록하나요?</summary><p>자사 표준품 메뉴에서 전압, 용량, 냉각 방식, 보유 인증, 표준 납기 등을 입력해 추가합니다. 여러 개를 등록해 두고 분석마다 비교 기준을 바꿀 수 있어요.</p></details><details><summary>실제 해외 입찰 공고도 볼 수 있나요?</summary><p>앱의 "해외 공고" 메뉴에서 세계은행 · EU 공공조달(TED)에 올라온 변압기 · 변전소 · 개폐기 · 송배전 입찰 중 마감 전인 공고를 모아 보여줘요. 배포한 사이트는 6시간마다 새 공고를 받아오고, 세계은행 공고는 원문을 바로 분석하거나 입찰 일정에 추가할 수 있어요.</p></details>' +
     '</div>' +
   '</div></section>' +
@@ -2006,7 +2219,7 @@ function login(u){
 }
 function seedSample(){
   var pages = BL.sampleRFP();
-  analyses.unshift({ id: uid(), createdAt: Date.now(), name: 'APA-RFP-2026-0412.pdf', title: 'Supply of 154/22.9 kV 60 MVA Power Transformers', source: 'sample', sample: true, pages: pages, docCount: 1, fields: BL.extract(pages), stdId: settings.defaultStd, notes: {}, letterSel: null, done: {}, tasks: [] });
+  analyses.unshift({ id: uid(), xq: 1, createdAt: Date.now(), name: 'APA-RFP-2026-0412.pdf', title: 'Supply of 154/22.9 kV 60 MVA Power Transformers', source: 'sample', sample: true, pages: pages, docCount: 1, fields: BL.extract(pages), stdId: settings.defaultStd, notes: {}, letterSel: null, done: {}, tasks: [] });
 }
 
 /* ---------------- App shell ---------------- */
@@ -2052,9 +2265,9 @@ function renderRail(){
     }).join('') + '</nav>' +
     '<p class="lbl">다가오는 마감</p>' +
     '<div class="up">' + (up.length ? up.map(function(u){ if(u.w) return '<button type="button" data-view="live">' + ddChip(u.n) + ' 해외 공고<span class="up-n">' + esc(u.w.title) + '</span></button>'; return '<button type="button" data-open="' + u.a.id + '" data-open-tab="' + (u.k === 'clarDeadline' ? 'letter' : 'prep') + '">' + ddChip(u.n) + ' ' + (u.k === 'bidDeadline' ? '제출' : '질의') + '<span class="up-n">' + esc(titleOf(u.a)) + '</span></button>'; }).join('') : '<span style="color:var(--on-dark-4)">예정된 마감이 없어요</span>') + '</div>' +
-    '<div class="user"><b>' + esc(settings.profile.name || session.name) + '</b><span>' + esc(session.email) + '</span><div class="row"><button type="button" data-go="intro">서비스 소개</button><button type="button" id="logoutBtn">로그아웃</button></div></div>';
+    '<div class="user"><b>' + esc(settings.profile.name || session.name) + '</b><span>' + esc(session.email) + '</span><div class="row"><button type="button" data-go="intro">서비스 소개</button><button type="button" id="logoutBtn">로그아웃</button><button type="button" data-act="kbHelp" title="키보드 단축키">단축키</button></div></div>';
 }
-function centerNav(){ if(window.innerWidth > 860) return; var a = $('.rail nav [aria-current="page"]'); var nav = $('.rail nav'); if(a && nav) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2; }
+function centerNav(){ var rl = $('.rail'); if(rl) document.documentElement.style.setProperty('--railH', (window.innerWidth > 860 ? 0 : rl.offsetHeight) + 'px'); if(window.innerWidth > 860) return; var a = $('.rail nav [aria-current="page"]'); var nav = $('.rail nav'); if(a && nav) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2; }
 function pushNav(){ if(S.popping) return; try { var st = history.state; if(st && st.bl && (st.v === S.view || S.navFresh)) history.replaceState({ bl: 1, v: S.view }, ''); else history.pushState({ bl: 1, v: S.view }, ''); } catch(e){} }
 window.addEventListener('popstate', function(e){ var st = e.state; if(!session) return; S.popping = true; try { if(st && st.bl){ if(S.screen !== 'app') go('app'); if(st.v === 'result' && !current()) st.v = 'history'; setView(st.v); } else if(S.screen === 'app'){ go('intro'); } } finally { S.popping = false; } });
 function saveNav(){ var nv = JSON.stringify({ v: S.view === 'processing' ? 'new' : S.view, t: S.tab, id: S.currentId }); try { sessionStorage.setItem('bl.nav', nv); sessionStorage.setItem('bl.inapp', '1'); } catch(e){} try { localStorage.setItem('bl.nav', nv); } catch(e){} }
@@ -2116,6 +2329,87 @@ function pickStd(fields){
   });
   return best ? best.id : settings.defaultStd;
 }
+
+/* ---------- 견적 준비 (입찰 → 견적) ---------- */
+var Q_DEPT = { design: '설계 · 원가', logi: '물류 · 운송', fin: '재무 · 계약', sales: '영업 · 발주처 확인' };
+var Q_IMP = { high: ['원가 영향 큼', 'st-no'], mid: ['원가 반영', 'st-adj'], chk: ['확인 필요', 'st-ask'], ok: ['참고', 'st-info'] };
+function quoteItems(an, ev, std){
+  var F = an.fields, out = [], R = {}; ev.rows.forEach(function(r){ R[r.def.k] = r; });
+  function pg(k){ var f = F[k]; return f && f.page ? ' · p.' + f.page : ''; }
+  function sh(k){ var f = F[k]; try { return f ? BL.FMAP[k].show(f.v) : ''; } catch(e){ return ''; } }
+  function add(k, dept, imp, t, why){ out.push({ k: k, dept: dept, imp: imp, t: t, why: why }); }
+  if(BL.NONTX[ev.kind]) { add('q-kind', 'sales', 'chk', '변압기가 아닌 입찰이라 해당 제품 담당 부서에 견적 요청', '제품 기본 사양 카드를 함께 전달하세요.'); return out; }
+  var nLots = !an.lot && an.pages && an.pages.length ? BL.lotsOf(an.pages).length : 0;
+  if(nLots) add('q-lot', 'sales', 'chk', '로트 ' + nLots + '개를 로트별로 나눠 견적', '지금은 전체 문서 기준이라 로트 사양이 섞여 있을 수 있어요. 결과 화면 위 로트 선택에서 하나씩 골라 견적 항목을 확인하세요.');
+  if(F.quantity && !nLots) add('q-qty', 'design', 'mid', '수량 ' + sh('quantity') + ' 기준으로 단가와 총액 산정', '입찰서' + pg('quantity'));
+  else if(F.quantity) add('q-qty', 'sales', 'chk', '로트별 수량 확인 후 총액 산정', '전체 문서에서 처음 찾은 수량은 ' + sh('quantity') + pg('quantity'));
+  else add('q-qty', 'sales', 'chk', '수량 확인 후 총액 산정', '입찰서에서 수량을 찾지 못했어요. 질의서로 확인하세요.');
+  if(ev.newDesign) add('q-new', 'design', 'high', '신규 설계 원가 · 설계 기간 산정', '정격(전압 · 용량 · 주파수 · 결선) 중 여러 항목이 표준품과 달라 표준 원가를 그대로 쓸 수 없어요.');
+  ev.rows.filter(function(r){ return r.def.g === 'tech' && (r.c.st === 'adj' || r.c.st === 'no') && r.def.k !== 'lossCap'; }).forEach(function(r){
+    add('q-t-' + r.def.k, 'design', r.c.st === 'no' ? 'high' : 'mid', r.def.label + ' 변경에 따른 원가 반영', '입찰서 ' + (r.v ? r.def.show(r.v) : '-') + ' · 표준품 ' + (std ? BL.stdText(r.def.k, std) : '-') + (r.c.note ? ' · ' + r.c.note : '') + pg(r.def.k));
+  });
+  if(F.lossCap){ var lc = BL.lossCost(F.lossCap.v, std); add('q-loss', 'design', 'high', '손실 평가 금액을 입찰가에 더해 비교', '단가 ' + sh('lossCap') + (lc != null ? ' → 표준품 보증손실 기준 약 ' + F.lossCap.v.cur + ' ' + lc.toLocaleString('en-US') + ' 가산' : ' · 표준품 손실값을 등록하면 금액을 계산해요') + pg('lossCap')); }
+  if(R.typeTest && (R.typeTest.c.st === 'adj' || R.typeTest.c.st === 'no')) add('q-tt', 'design', 'high', '형식시험(추가 시험) 비용 · 기간 반영', (R.typeTest.c.note || sh('typeTest')) + pg('typeTest'));
+  var it = F.incoterms ? F.incoterms.v.term : '', site = BL.siteDelivery(F);
+  var itShort = it === 'FOR' ? 'F.O.R. 도착지 인도' : it === 'FOB' && site ? 'FOB 도착지 (FOB Destination)' : it;
+  if(it){ var lg = site && !/^(DDP)$/.test(it) ? '목적지(현장)까지 운송 · 하역 비용 견적 요청 (중량물 운송 포함)' : /^(EXW)$/.test(it) ? '공장 출고 조건 · 포장비만 반영' : /^(FCA|FAS|FOB)$/.test(it) ? '공장 → 선적항 내륙 운송 · 수출 통관 비용' : /^(CFR|CPT)$/.test(it) ? '해상(항공) 운임 견적 요청' : /^(CIF)$/.test(it) ? '해상 운임 + 적하보험료 견적 요청' : /^(CIP)$/.test(it) ? '지정 장소까지 운송비 + 적하보험료 견적 요청' : /^(DDP)$/.test(it) ? '목적지까지 운송 · 하역 + 수입 관세 · 부가세까지 포함' : '목적지(현장)까지 운송 · 하역 비용 견적 요청 (중량물 운송 포함)';
+    add('q-inco', 'logi', site ? 'high' : 'mid', '인도 조건 ' + itShort + ': ' + lg, (F.incoterms.v.place ? '인도 장소 ' + F.incoterms.v.place + ' · ' : '') + '변압기는 중량물이라 운송비 비중이 커요' + pg('incoterms')); }
+  else add('q-inco', 'sales', 'chk', '인도 조건(인코텀즈) 확인 후 운송비 산정', '입찰서에서 인도 조건을 찾지 못했어요.');
+  if(F.delivery){ site = site || !!F.delivery.v.completion; var need = std ? std.delivery + (site ? (std.transit || 8) : 0) : null; var w = F.delivery.v.weeks;
+    if(F.delivery.v.bidder) add('q-del', 'design', 'mid', '납기는 입찰자가 제시: 생산 일정으로 제시할 납기 정하기', (need ? '표준 생산' + (site ? ' + 운송' : '') + ' ' + need + '주 기준' : '') + pg('delivery'));
+    else if(w && need && w >= need) add('q-del', 'design', 'ok', '납기 ' + sh('delivery') + ': 표준 생산 일정으로 가능 (여유 ' + (w - need) + '주)', '공장 생산 슬롯 확보 시점만 확인' + pg('delivery'));
+    else add('q-del', 'design', w && need && w < need ? 'high' : 'mid', '납기 ' + sh('delivery') + ' 기준 생산 일정 · 긴급 생산 비용 확인', (need ? '표준 생산' + (site ? ' + 운송' : '') + ' ' + need + '주' + (w && w < need ? ' → 부족해요' : '') : '') + pg('delivery')); }
+  if(F.currency) add('q-cur', 'fin', 'mid', '견적 통화 ' + sh('currency') + ' 기준 환율 · 환헤지 방법 정하기', '입찰서' + pg('currency'));
+  if(F.priceAdj) add('q-adj', 'fin', F.priceAdj.v.fixed ? 'high' : 'mid', F.priceAdj.v.fixed ? '고정가: 원자재(구리 · 전기강판 · 절연유) 가격 변동분 예비비 반영' : '가격조정 공식(지수 · 비율) 확인 후 기준 원가 맞추기', sh('priceAdj') + pg('priceAdj'));
+  if(F.ld && F.ld.v.rate == null && F.ld.v.amt == null) add('q-ld', 'sales', 'chk', '지체상금 요율 확인' + (F.ld.v.cap ? ' (상한 ' + F.ld.v.cap + '%는 기재됨)' : ' · 상한 확인'), '지체상금 조항은 있지만 요율을 찾지 못했어요. 질의서로 확인하세요' + pg('ld'));
+  else if(F.ld) add('q-ld', 'fin', 'mid', '지체상금 ' + sh('ld') + ' 리스크를 예비비 · 납기 여유로 반영', '입찰서' + pg('ld'));
+  else add('q-ld', 'sales', 'chk', '지체상금 요율 · 상한 확인', '입찰서에서 찾지 못했어요. 질의서로 확인하세요.');
+  if(F.payment){ var pt = F.payment.v.text || '', pq = (F.payment.quote || ''), pw = [];
+    if(F.payment.v.lc) pw.push('신용장 수수료');
+    if(/advance|down[- ]?payment|선수금/i.test(pq + pt)) pw.push('선수금 보증 발급 비용');
+    if(/\d+일/.test(pt) || /retention|retained|유보/i.test(pq)) pw.push('대금 회수 기간 금융 비용');
+    if(!pw.length) pw.push('대금 회수 시점 · 자금 비용');
+    add('q-pay', 'fin', 'mid', '지불 조건 ' + sh('payment') + ': ' + pw.join(' · ') + ' 반영', '입찰서' + pg('payment')); }
+  if(F.bidSecurity && F.bidSecurity.v.incomplete) add('q-bs', 'sales', 'chk', '입찰보증 금액 확인 후 은행 보증 발급 비용 반영', '입찰보증 조항은 있지만 금액을 찾지 못했어요' + pg('bidSecurity'));
+  else if(F.bidSecurity && !F.bidSecurity.v.none) add('q-bs', 'fin', 'mid', '입찰보증 ' + sh('bidSecurity') + ' 은행 보증 발급 비용', '입찰서' + pg('bidSecurity'));
+  if(F.warranty){ var wm = F.warranty.v.months; add('q-war', 'fin', std && wm > std.warranty ? 'high' : 'ok', '보증기간 ' + sh('warranty') + (std && wm > std.warranty ? ': 표준 ' + std.warranty + '개월보다 길어 보증 충당금 추가' : ' 기준 보증 충당금 반영'), '입찰서' + pg('warranty')); }
+  if(F.localAgent && F.localAgent.v.required) add('q-agent', 'fin', 'mid', '현지 대리인 수수료 반영', '입찰서' + pg('localAgent'));
+  if(F.perfSecurity && !F.perfSecurity.v.none){ var ps = F.perfSecurity.v; add('q-perf', 'fin', ps.pct != null && ps.pct > 10 ? 'high' : 'mid', '이행보증 ' + (ps.pct != null ? '계약금액의 ' + ps.pct + '% ' : ps.amt != null ? sh('perfSecurity') + ' ' : '') + '은행 보증 발급 비용 반영' + (ps.valid ? ' (보증기간 종료 후까지 유지)' : ''), (ps.pct == null && ps.amt == null ? '비율 · 금액을 찾지 못했어요 · ' : ps.pct >= 100 ? '미국식 이행보증서(보증보험) 방식인지 확인 · ' : ps.pct > 10 ? '일반적인 10%보다 높아요 · ' : '') + '입찰서' + pg('perfSecurity')); }
+  if(F.bidValidity){ var bv = F.bidValidity.v.days; add('q-valid', 'fin', bv > 120 ? 'high' : 'mid', '입찰 유효기간 ' + bv + '일: 이 기간 원자재 가격 변동을 감안해 원가 기준일 정하기', (F.bidDeadline ? '마감 기준 약 ' + BL.fmtDate(BL.addDays(F.bidDeadline.v.date, bv)) + '까지 가격 유지 · ' : '') + '입찰서' + pg('bidValidity')); }
+  if(F.inspection && !F.inspection.v.none){ var ins = F.inspection.v; add('q-fat', ins.cost === 'buyer' ? 'sales' : 'logi', ins.cost === 'buyer' ? 'chk' : 'mid', '공장 입회시험: 발주처 ' + (ins.persons ? ins.persons + '명 ' : '') + (ins.cost === 'buyer' ? '방문 일정 · 시험 기간 반영' : '출장비(항공 · 숙박 · 체재비) 반영'), (ins.cost === 'supplier' ? '출장비 공급자 부담 조건 · ' : ins.cost == null ? '출장비 부담 주체를 질의로 확인 · ' : '') + '입찰서' + pg('inspection')); }
+  if(F.supervision && !F.supervision.v.none){ var sv = F.supervision.v; add('q-sup', 'design', 'mid', (sv.comm ? '설치 · 시운전 감독' : '설치 감독') + ' 엔지니어 파견비 반영' + (sv.days ? ' (' + sv.days + '일)' : ''), (sv.days ? '' : '파견 일수가 없어 표준 일수로 산정 · ') + '입찰서' + pg('supervision')); }
+  if(F.spares && !F.spares.v.none){ add('q-spare', 'design', 'mid', F.spares.v.mand ? '필수 예비품 가격 산정 · 입찰가에 포함' : '권장 예비품 목록 · 별도 가격표 작성', '입찰서' + pg('spares')); }
+  if(!F.perfSecurity || !F.bidValidity) add('q-xq', 'sales', 'chk', [!F.perfSecurity ? '이행보증' : '', !F.bidValidity ? '입찰 유효기간' : ''].filter(Boolean).join(' · ') + ' 확인 (입찰 안내서 · 계약 조건서)', '보증 발급 비용과 가격 유지 기간에 영향을 줘요. 올린 문서에서는 찾지 못했어요.');
+  var asks = ev.rows.filter(function(r){ return r.c.st === 'ask' && ['quantity','incoterms','ld'].indexOf(r.def.k) < 0 && (r.def.g === 'comm' || ['capacity','voltage','lossCap','tap','noise'].indexOf(r.def.k) >= 0); }).map(function(r){ return r.def.label; });
+  if(asks.length) add('q-ask', 'sales', 'chk', '질의 답변을 받은 뒤 견적 확정', '아직 모르는 항목: ' + asks.join(', '));
+  return out;
+}
+function quoteMemo(an, ev, std){
+  var items = quoteItems(an, ev, std), L = ['[견적 요청] ' + titleUi(an), '발주처: ' + (an.fields.employer ? an.fields.employer.v.text : '미확인') + ' · 입찰번호: ' + (an.fields.rfpNo ? an.fields.rfpNo.v.text : '미확인') + ' · 제출 마감: ' + (an.fields.bidDeadline ? BL.fmtDate(an.fields.bidDeadline.v.date) : '미확인'), '비교 기준 표준품: ' + (std ? std.name : '-') + ' · 판정: ' + VERDICT[ev.verdict].t + ' ' + ev.score + '점', ''];
+  Object.keys(Q_DEPT).forEach(function(d){ var g = items.filter(function(x){ return x.dept === d; }); if(!g.length) return; L.push('■ ' + Q_DEPT[d]); g.forEach(function(x){ L.push('- ' + x.t + (x.why ? ' (' + x.why + ')' : '')); }); L.push(''); });
+  L.push('BidLens에서 자동 정리 · 원문 쪽수는 입찰서 기준'); return L.join('\n');
+}
+function tabQuote(an, ev, std){
+  an.qdone = an.qdone || {}; var items = quoteItems(an, ev, std), done = items.filter(function(x){ return an.qdone[x.k]; }).length;
+  return '<div class="card pad" style="margin-bottom:16px"><div class="between" style="align-items:center;gap:12px;flex-wrap:wrap"><div style="min-width:0;flex:1 1 300px"><p style="font-weight:600">견적 준비 ' + done + ' / ' + items.length + '</p><p class="hint" style="margin-top:4px;line-height:1.6">입찰서에서 뽑은 규격 · 조건으로 <b>견적에 반영할 것</b>을 부서별로 정리했어요. 원가팀 · 물류팀에 보낼 요청 메모로 복사할 수 있어요.</p></div>' +
+    '<div class="gap8"><button type="button" class="btn-a blue" data-act="copyQuote">견적 요청 메모 복사</button></div></div></div>' +
+    Object.keys(Q_DEPT).map(function(d){ var g = items.filter(function(x){ return x.dept === d; }); if(!g.length) return ''; return '<div class="card" style="margin-bottom:14px"><p class="pad" style="font-weight:600;padding-bottom:4px">' + Q_DEPT[d] + ' <span class="hint" style="display:inline;font-weight:400">· ' + g.length + '건</span></p>' +
+      g.map(function(x){ var dn = !!an.qdone[x.k], im = Q_IMP[x.imp]; return '<label class="task' + (dn ? ' done' : '') + '" for="qk-' + x.k + '"><input id="qk-' + x.k + '" type="checkbox" data-qk="' + x.k + '"' + (dn ? ' checked' : '') + '><div style="min-width:0;flex:1"><p class="tt">' + esc(x.t) + '</p>' + (x.why ? '<p class="hint" style="margin-top:2px;overflow-wrap:anywhere">' + esc(x.why) + '</p>' : '') + '</div><span class="st ' + im[1] + '" style="flex:none;align-self:flex-start">' + im[0] + '</span></label>'; }).join('') + '</div>'; }).join('') +
+    '<p class="hint" style="margin-top:6px">금액은 계산하지 않아요. 무엇을 견적에 넣어야 하는지만 정리해요(손실 평가 금액은 표준품 손실값이 있을 때만 계산).</p>';
+}
+/* ---------- 검토 시간 기록 ---------- */
+function fmtSec(ms){ return ms < 100 ? '0.1초 미만' : ms < 1000 ? (Math.round(ms / 100) / 10 || 0.1) + '초' : ms < 60000 ? (Math.round(ms / 100) / 10) + '초' : Math.round(ms / 6000) / 10 + '분'; }
+function timeCard(an){
+  var t = an.time || {}, man = +t.manual > 0 ? +t.manual : null, bl = +t.withBl > 0 ? +t.withBl : null;
+  var diff = man && bl ? man - bl : null;
+  return '<div class="card pad" style="margin-top:16px"><p style="font-weight:600">검토 시간 기록 <span class="hint" style="display:inline;font-weight:400">· 직접 검토와 BidLens 검토를 비교해 보세요</span></p>' +
+    '<p class="hint" style="margin-top:6px;line-height:1.7">' + (an.procMs ? 'BidLens가 이 문서를 분석하는 데 <b>' + fmtSec(an.procMs) + '</b> 걸렸어요(파일 읽기 포함). ' : '') + '사람이 결과를 확인하는 시간은 따로 재서 적어 주세요. 숫자가 쌓이면 설정 화면에 평균이 나와요.</p>' +
+    '<div class="gap8" style="margin-top:10px;align-items:flex-end;flex-wrap:wrap"><div><label class="alabel" for="tmMan">직접 읽고 정리한 시간 (분)</label><input class="ainput" id="tmMan" type="number" min="1" max="6000" inputmode="numeric" value="' + (man || '') + '" style="width:150px"></div>' +
+    '<div><label class="alabel" for="tmBl">BidLens로 검토한 시간 (분, 결과 확인 포함)</label><input class="ainput" id="tmBl" type="number" min="1" max="6000" inputmode="numeric" value="' + (bl || '') + '" style="width:150px"></div></div>' +
+    (diff != null ? '<p style="margin-top:10px;font-weight:600;color:' + (diff > 0 ? 'var(--ok)' : 'var(--ink-2)') + '">' + (diff > 0 ? '약 ' + diff + '분 줄었어요 (' + Math.round(diff / man * 100) + '%)' : '시간이 줄지 않았어요. 어떤 단계에서 오래 걸렸는지 메모해 두세요.') + '</p>' : '') + '</div>';
+}
+function timeStats(){ var r = analyses.filter(function(a){ return !a.sample && a.time && +a.time.manual > 0 && +a.time.withBl > 0; }); if(!r.length) return null; var m = r.reduce(function(s, a){ return s + +a.time.manual; }, 0) / r.length, b = r.reduce(function(s, a){ return s + +a.time.withBl; }, 0) / r.length; return { n: r.length, man: Math.round(m), bl: Math.round(b), pct: Math.round((m - b) / m * 100) }; }
+var REAL_RFPS = [{"id": "am_01_tacoma", "en": "Tacoma Power – Husky Terminal 115 kV Substation Transformer (RFB PT25-0309F)", "label": "미국 · Tacoma Power 115 kV 변전소 변압기 (RFB PT25-0309F)", "region": "북미", "src": "https://cms.tacoma.gov/purchasing/formalbids/PT25-0309F.pdf", "text": "[[PAGE 1]]\nREQUEST FOR BIDS PT25-0309F\nHUSKY TERMINAL 115KV BABA TRANSFORMER\nSubmittal Deadline: 11:00 a.m., Pacific Time, Tuesday, March 31, 2026\nEstimate: $2,000,000\n\n[[PAGE 2]]\n1.1.2 ... The City of Tacoma, Department of Public Utilities, Light Division, d/b/a Tacoma Power.\n1.1.1 ... the more stringent requirement shall apply.\n1.1.3.1 Bidder/Respondent Experience Requirement\nThe Respondent shall have a record of successful delivery and performance over a period of 10 years or more\n1.5 Bonds are not required for this contract.\n1.6 Quality Assurance\nThe Supplier shall have a quality assurance program in place that conforms to the requirements of ISO 9001, ISO 9002\n\n[[PAGE 3]]\n4.\nQuestion Deadline: 3/13/2026\n5.2 Questions are due by 3 pm on the date included in the Calendar of Events section.\n\n[[PAGE 4]]\n1.14 Payment will not be made until complete copies of documents required for delivery of equipment have been received\n1.16.1 Liquidated Damages\n... there shall be deducted from the total contract price the sum of $1,000.00 per day.\nThe maximum Liquidated Damages to be imposed would be five percent (5%) of the value of the equipment/material\n\n1.17.1 Lifetime Capital Costs\na. Excitation (no-load) Losses at rated voltage shall be evaluated at $7,500 per kW\nb. Load Losses at self-cooled MVA rated current, with both taps (if any) at the rated position ... shall be evaluated at $1,300 per kW\nc. Auxiliary Losses, defined as all cooling fans operating, shall be evaluated at $300 per kW\n\n1.18.1 The price quoted on the Price Proposal Form shall be firm.\n1.18.2 Tacoma Power understands that various cost components (core steel, copper, etc.) and shipping costs are subject to change.\n\n1.19 Warranties\n... a period of 60 months from date of field energization or 66 months from date of shipment, whichever is less.\n\n1.21 Schedule of Activities\nSupplier Activity | Required Days After PO Received\nSubmit manufacturing and delivery schedule to Tacoma Power | 30\n\n[[PAGE 5]]\n2.1 General\n... ANSI/IEEE C57 Series, NEMA TR1\n... shall conform to the applicable standards of ANSI, ASME, ASTM, IEEE, and NEMA.\n... designed and constructed for operation on a 115kV three-phase, 60 hertz, effectively grounded system\n2.2.1 The high-voltage winding (HV) is to be Delta connected, rated at 115,000 volts (nominal).\n2.2.2 The low-voltage winding (XV) is to be Wye-connected with fully insulated neutral brought out, rated at 14,400 volts.\n2.3 MVA Ratings\n24/32/40MVA ONAN/ONAF/ONAF\n2.4 Impedance\nThe impedance between the high-voltage and the low-voltage winding at the self-cooled rating shall be as listed below.\nItem # | Impedance Rating (at rated voltage, 85°C ref at self ONAN rate)\n1 | 9.5%\n2.5 Insulating Level\nThe HV winding shall have 450kV BIL. The XV (line) & XO (neutral) winding shall have 110kV BIL.\n\n[[PAGE 6]]\n2.18.1 ... ASTM D3487 with Type II inhibitor and IEEE C57.106 Sections 4 and 9.\n... no detectable level of PCB's (less than 1 PPM).\n2.31 The Supplier shall perform all routine tests listed in Table 21, C57.12.00 and accompanying notes\n2.31.1 ... must be performed using the Doble M4000 Diagnostic Test System.\n\n[[PAGE 7]]\n9. Award ... including any payment discount terms offered twenty (20) days or more.\n10.1 Each vendor will be required to submit a delivery timeline they can commit to.\nDelivery shall be F.O.B. Destination to the City of Tacoma, 1940 Lincoln Ave. E, Tacoma WA 98421.\n11. Warranty\nLabor: Minimum three (3) year warranty.\nParts: Manufacturer's warranty or minimum one-year warranty whichever is greater."}, {"id": "mdb_02_nea_niettp_wb", "en": "NEA – NIETTP 220/132 kV Power Transformers (ICB-5, World Bank)", "label": "네팔 · NEA 220/132 kV 160 MVA (세계은행 차관 ICB)", "region": "남아시아", "src": "https://nea.org.np/admin/assets/uploads/supportive_docs/1580104110_Volume%201.pdf (also Volume 3: https://nea.org.np/admin/assets/uploads/supportive_docs/1580104110_Volume 3.pdf)", "text": "[[PAGE 1]]\nFirst Date of Publication: January 26, 2020\nIFB No: NIETTP/G/ICB-5/TRANS\nCredit/Grant No: 4902-NP/H660-NP\nThe Government of Nepal has received a credit/grant from the World Bank’s International [...].\nThe Nepal Electricity Authority (NEA) now invites sealed bids from eligible bidders for the [...].\n[...] Power Transformer and Reactor at Hetauda, & Inaruwa Substations [...].\n[...] 100 MVA or above capacity 220 kV or higher voltage class auto/power transformer [...].\n[...].\nA pre-bid meeting will be held at 12:00 noon on February 9, 2020 [...].\nBids must be delivered to the office address below on or before 12:00 Hrs Nepal Standard Time\non March 11, 2020 [...].\n[...] a bid security in form of Bank’s Guarantee not less than Nepalese Rupees 17,000,000.00 [...].\nBids shall be valid for the period of 120 days from the date of bid [...].\nThe contract duration is 12 months.\n\n[[PAGE 1-13]]\n[...] The Employer will respond to any request for clarification, provided that such request is received no later than\ntwenty-eight (28) days prior to the deadline for submission of bids. [...].\n\n[[PAGE 1-18]]\n[...] The price of the plant shall be quoted on CIP-named place [...].\n\n[[PAGE 1-19]]\nThe current edition of Incoterms, published by the International Chamber of Commerce shall govern.\n\n[[PAGE 1-33]]\nITB 7.4 [...] Date: February 9, 2020 [...].\n\n[[PAGE 1-34]]\nITB 11.1(k) If a foreign bidder has engaged a Nepalese agent, it will be required to give [...].\nThe name and address of the local agent; [...].\nITB 17.5(a) Named place of destination is: CIP Border at Birgung and/or Biratnagar\nITB 17.5(d) Named place of final destination is: i) Hetauda, Makwanpur and ii) Inaruwa, [...].\nITB 17.7 The prices quoted by the Bidder shall be: fixed throughout the contract period.\nITB 18.1(b) [...] shall be quoted in Nepalese Rupees (NRs.) [...].\n\n[[PAGE 1-35]]\nITB 19.1 The bid validity period shall be 120 days.\nITB 20.1 The amount of the bid security shall be minimum Nepalese Rupees\n17,000,000.00 or an equivalent amount in freely convertible currency which [...].\n\n[[PAGE 1-36]]\nITB 23.1 The deadline for bid submission is:\nDate: March 11, 2020\nTime: 12:00 Hrs (NST)\n\n[[PAGE 1-38]]\n1.2(a) Time to complete the Plant and Installation Services from the effective date [...].\n(summary, not verbatim) Hetauda Substation: 12 months; Inaruwa Substation: 12 months\nProposal with completion period exceeding as above shall be rejected.\n[...].\n1.2(c)(i) The transformer losses will be capitalized as follows for evaluation purpose:\na) No load losses: US$ 4684 per kW\nb) Load losses: US$ 1180 per kW\n\n[[PAGE 1-41]]\n2.3.2 Minimum average annual turnover of USD 10 million, calculated as total certified payments received [...].\n\n[[PAGE 1-43]]\n2.4.2(a) [...] in at least 2 (two) contracts within the last 10 (ten) years each with a value* of at least 4.7MUSD [...].\n\n[[PAGE 1-45]]\n2.4.2(b) [...] experience in supply, installation, testing and commissioning of at least two 100 MVA or above\ncapacity 220 kV or higher voltage class auto/power transformers.\n\n[[PAGE 1-47]]\n[...].\ni) Must have manufacturing experience of at least 5 years prior to bid opening.\nii) Must have Designed. Manufactured, Tested and Supplied at least 20\nunits of Auto/Power Transformers of 220 kV class within [...].\n[...] should be in successful operation.\n\n[[PAGE 1-48]]\nManufacturer should have successfully carried out Dynamic Short Circuit test on any rating of 220 kV or above voltage class transformer as per IEC [...].\n[...] Short-Circuit Testing Liaison (STL) accredited laboratory [...].\nThe validity of test reports of transformer shall be within last ten (10) years [...].\n[...] The manufacturers of above mentioned major items must hold valid ISO 9001 quality certificate including design [...].\n\n[[PAGE 1-49]]\n[...] The Bidder is responsible for ensuring that the manufacturer or [...].\nThe Bidder shall fill the technical data sheet for all the major items as mentioned above.\nThe failure to submit the technical data sheet for the major items shall cause the [...].\n\n[[PAGE 1-51]]\n(f) If our bid is accepted, we commit to obtain a performance security in accordance with the [...].\n\n[[PAGE 1-55]]\n[...] (a) Not Applicable.\n\n[[PAGE V3-SCHEDULE 1, Page 1 of 7]]\n160MVA, 220/132/33 kV, 3-phase Autotransformer [...].\n50Hz, YNa0d11, oil immersed,\nONAN/ONAF/(OFAF or ODAF) (or ONAF1/ONAF2) [...].\nOLTC, neutral CTs and On line Dissolved Gas (Multi [...].\nInsulating oil for 160MVA, 220/132/33 kV, 3-phase [...].\n\n[[PAGE V3-SCHEDULE 1, Page 2 of 7]]\n10MVA, 132/11 kV, 3-phase Power Transformer (Excluding [...].\n50Hz, YNyn0, oil immersed,\nInsulating oil for 10MVA, 132/11 kV, 3-phase Power [...].\n\n[[PAGE V3-SCHEDULE 1, Page 4 of 7]]\n63MVA, 220/33 kV, 3-phase Power Transformer (Excluding\ninsulating oil), 50Hz, YNyn0, oil immersed,\n(* 1Lot = Oil for one 63MVA Power Transformer)\n\n[[PAGE V3-SCHEDULE 4-PART A, Page 4 of 7]]\n25MVAR,145kV Bus reactor (Excluding insulating oil)\n\n[[PAGE V3-SCHEDULE 4-PART D(I), Page 1 of 1]]\n(B) TYPE TEST of 63 MVA, 220/33kV Three Phase Power [...].\nTemperature rise test\nMeasurement of Zero seq. reactance\nMeasurement of Harmonic level in no-load current\nMeasurement of power taken by fans and oil pumps"}, {"id": "am_07_efl_mr317", "en": "Energy Fiji – 2 x 15 MVA 11/33 kV Step-up Transformers (MR 317/2024)", "label": "피지 · Energy Fiji 33/11 kV 15 MVA (Tender MR 317/2024)", "region": "태평양", "src": "https://efl.com.fj/wp-content/uploads/2024/09/MR-317-2024-Tender-Specs.pdf", "text": "[[PAGE ii]]\nTENDER NO: MR 317/2024\nDESIGN, MANUFACTURE, TEST, SUPPLY and INSTALL TWO (2) X 15MVA, 11kV/33kV\n\n[[PAGE 5]]\n1.2 ... complete the Works within 18 months from the date of commencement of the Works\n\n[[PAGE 10]]\n15.3 (b) ... shall be quoted on a CFR to Site.\n15.4 The term CFR shall be governed by the rules prescribed in the current edition of \"Incoterms\"\n15.5 Prices quoted by the bidder shall be on a fixed lump sum basis with no forex exchange variation\n16.1 ... the prices shall be quoted in the Fijian currency and either in the currency of the bidder's home country\n\n[[PAGE 11]]\n21.1 ... no later than 1600 hours (Fiji Time) 23rd October, 2024\n\n[[PAGE 13]]\n27.1 ... accompanied by the required securities.\n\n[[PAGE 16]]\n36.1 ... a performance security in an amount of 30 percent of the Contract Price\n\n[[PAGE 27]]\nTwo (2) x 11kV/33kV, 15MVA, 50Hz, 3 Phase, YND1 ONAN Generating Transformers\nThe transformers shall conform to the requirements of IEC 60076.\n... a minimum period of forty eight (48) months warranty after taking over\n\n[[PAGE 28]]\nRating 15MVA\nHigh voltage winding 33kV ± 4*1.25% kV\nFrequency 50 Hz\nVector group YNd1\nCooling ONAN\nImpedance ~ 7%\n\n[[PAGE 31]]\n\n[[PAGE 33]]\nType test certificates shall be furnished for all items of plant and equipment with the tender.\n... shall have been in commercial operation for at least thirty (30) years"}];
 function stdOptions(sel, auto){ return (auto ? '<option value="auto"' + (sel === 'auto' ? ' selected' : '') + '>자동 추천 (가장 가까운 사양)</option>' : '') + stds.map(function(s){ return '<option value="' + s.id + '"' + (s.id === sel ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join(''); }
 function viewNew(){
   var choice = S.stdChoice || 'auto';
@@ -2138,6 +2432,8 @@ function viewNew(){
           '<button type="button" class="btn-a" data-act="shareOpen">공유 파일 열기</button><input type="file" id="shareIn" accept=".json,application/json" aria-label="공유 파일 선택" hidden>' +
           '<button type="button" class="btn-a" data-act="togglePaste" aria-expanded="' + (S.paste ? 'true' : 'false') + '">텍스트 붙여넣기</button>' +
         '</div>' +
+        '<div class="gap8" style="justify-content:center;margin-top:12px;flex-wrap:wrap;align-items:center"><span class="hint" style="font-size:13px">실제 공개 입찰서로 체험</span><label class="sr" for="realSel">실제 공개 입찰서 고르기</label><select class="aselect" id="realSel" style="width:auto;max-width:100%">' + REAL_RFPS.map(function(x){ return '<option value="' + x.id + '">' + esc(x.label) + '</option>'; }).join('') + '</select><button type="button" class="btn-a" data-act="realRfp">실제 공개 입찰서로 분석</button>' +
+        '</div>' +
         '<p class="hint" style="margin-top:14px">파일은 이 브라우저 안에서 읽어요' + (S.ai ? ' · 스캔 글자 인식과 빠진 항목 보완에 한해 해당 쪽을 Claude에 보내요' : ' · 서버로 보내지 않아요') + ' · 최대 60MB</p>' +
       '</div>' +
       (S.paste ? '<div class="card pad"><label class="alabel" for="pasteName">문서 이름</label><input class="ainput" id="pasteName" placeholder="예: KEPCO-2026-1102 Tender" style="margin-bottom:12px"><label class="alabel" for="pasteText">입찰서 텍스트</label><textarea class="atext" id="pasteText" placeholder="PDF에서 복사한 영문 텍스트를 붙여넣으세요. 페이지 구분은 [[PAGE 3]] 표시나 빈 줄 두 개로 할 수 있어요."></textarea><p class="err" id="pasteErr" role="alert" style="color:var(--no);margin-top:6px"></p><div class="gap8" style="margin-top:8px"><button type="button" class="btn-a blue" data-act="runPaste">이 텍스트로 분석</button></div></div>' : '') +
@@ -2153,7 +2449,7 @@ function viewNew(){
               : '<p style="font-size:14px;font-weight:500">추출 방식 · 규칙 기반</p><p class="hint">문장 · 표 패턴으로 항목을 찾아요. 찾지 못한 항목은 결과 화면에서 직접 입력할 수 있어요.</p>') +
       '</div>' +
       '<div style="border-top:1px solid #EDF2F8;padding-top:14px">' + (S.ai && S.imgOk ? '<label class="chk" for="ocrChk"><input id="ocrChk" type="checkbox"' + (S.ocrClaude ? ' checked' : '') + '>스캔 페이지 · 사진은 Claude가 읽기</label><p class="hint">글자가 없는 스캔 쪽만 이미지로 보내 원문 그대로 받아 적게 해요. 끄면 브라우저 OCR을 먼저 시도해요.</p>' : '<p style="font-size:14px;font-weight:500">스캔 PDF · 사진 · 브라우저 OCR</p><p class="hint">글자가 없는 쪽은 브라우저에서 글자 인식(OCR)을 시도해요. 처음 한 번은 30초~1분 걸릴 수 있어요.</p>') + '</div>' +
-      '<div style="border-top:1px solid #EDF2F8;padding-top:14px"><p style="font-size:13px;color:var(--ink-3);line-height:1.7">추출 항목 ' + BL.FIELDS.length + '개 · 기본정보 ' + counts.basic + ' · 기술 ' + counts.tech + ' · 인증 ' + counts.cert + ' · 상업 ' + counts.comm + '</p></div>' +
+      '<div style="border-top:1px solid #EDF2F8;padding-top:14px"><p style="font-size:13px;color:var(--ink-3);line-height:1.7">핵심 항목 ' + BL.CORE_N + '개 · 기본정보 ' + counts.basic + ' · 기술 ' + counts.tech + ' · 인증 ' + counts.cert + ' · 상업 ' + counts.comm + ' + 견적 조건 ' + counts.xq + '개 (이행보증 · 입찰 유효기간 · 공장 입회시험 · 설치 감독 · 예비품)</p></div>' +
     '</div>' +
   '</div>';
 }
@@ -2226,7 +2522,7 @@ function pickForAi(pages, limit){
   for(var i = 0; i < scored.length; i++){ var L = scored[i].p.text.length + 14; if(used + L > limit) continue; out.push(scored[i].p); used += L; }
   return out.sort(function(a, b){ return a.n - b.n; });
 }
-function aiMissing(fields){ return BL.FIELDS.filter(function(f){ return !fields[f.k] || (f.k === 'ld' && fields.ld.v.rate == null) || (f.k === 'bidSecurity' && fields.bidSecurity.v.incomplete); }); }
+function aiMissing(fields){ return BL.FIELDS.filter(function(f){ return !fields[f.k] || (f.k === 'ld' && fields.ld.v.rate == null && fields.ld.v.amt == null) || (f.k === 'bidSecurity' && fields.bidSecurity.v.incomplete); }); }
 function aiPrompt(pages, fields){
   var missing = aiMissing(fields);
   var chosen = pickForAi(pages, 48000);
@@ -2373,8 +2669,9 @@ function accCard(){
   var a = accStats(), top = Object.keys(a.byField).sort(function(x, y){ return a.byField[y] - a.byField[x]; }).slice(0, 6);
   return '<div class="card pad" style="margin-top:16px"><p style="font-weight:600">정확도 기록 <span class="hint" style="display:inline;font-weight:400">· 시범 적용 때 실제 정확도를 재는 용도</span></p>' +
     '<p class="hint" style="margin-top:6px;line-height:1.7">샘플을 뺀 분석에서, 자동으로 읽은 값을 사람이 고친 횟수와 못 찾아서 직접 넣은 횟수를 모아요. 실제 입찰서로 시범 적용하면서 이 숫자가 BidLens의 실무 정확도가 돼요.</p>' +
-    (a.n ? '<div class="kpis" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"><div class="kpi"><p class="l">분석</p><p class="v" style="font-size:20px">' + a.n + '건</p></div><div class="kpi"><p class="l">자동으로 읽은 값</p><p class="v" style="font-size:20px">' + a.auto + '개</p><p class="hint">AI 보완 ' + a.ai + '개 포함</p></div><div class="kpi"><p class="l">사람이 고친 값</p><p class="v" style="font-size:20px">' + a.corrected + '개</p></div><div class="kpi"><p class="l">자동 추출 정확도</p><p class="v" style="font-size:20px">' + (a.acc != null ? a.acc + '%' : '-') + '</p></div><div class="kpi"><p class="l">못 찾아 직접 입력</p><p class="v" style="font-size:20px">' + a.missed + '개</p></div></div>' +
+    (a.n ? '<div class="kpis" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"><div class="kpi"><p class="l">분석</p><p class="v" style="font-size:20px">' + a.n + '건</p></div><div class="kpi"><p class="l">자동으로 읽은 값</p><p class="v" style="font-size:20px">' + a.auto + '개</p><p class="hint">AI 보완 ' + a.ai + '개 포함</p></div><div class="kpi"><p class="l">사람이 고친 값</p><p class="v" style="font-size:20px">' + a.corrected + '개</p></div><div class="kpi"><p class="l">자동 추출 정확도</p><p class="v" style="font-size:20px">' + (a.acc != null ? a.acc + '%' : '-') + '</p><p class="hint">' + (a.corrected ? '고치지 않은 값은 맞은 것으로 셈' : '아직 고친 값이 없어요 · 결과를 검토한 뒤에 의미가 있어요') + '</p></div><div class="kpi"><p class="l">못 찾아 직접 입력</p><p class="v" style="font-size:20px">' + a.missed + '개</p></div></div>' +
       (top.length ? '<p class="hint" style="margin-top:10px">자주 고친 항목 · ' + top.map(function(k){ return esc(k) + ' ' + a.byField[k] + '회'; }).join(' · ') + '</p>' : '') +
+      (function(){ var ts = timeStats(); return ts ? '<p class="hint" style="margin-top:10px">검토 시간 기록 ' + ts.n + '건 · 직접 평균 ' + ts.man + '분 → BidLens로 평균 ' + ts.bl + '분 (' + (ts.pct > 0 ? ts.pct + '% 줄어듦' : '줄지 않음') + ')</p>' : '<p class="hint" style="margin-top:10px">검토 시간은 분석 결과 요약 탭 아래 "검토 시간 기록"에 적으면 여기에 평균이 나와요.</p>'; })() +
       '<div class="gap8" style="margin-top:12px"><button type="button" class="btn-a btn-sm" data-act="accCsv">수정 기록 CSV 내보내기</button></div>'
     : '<p class="hint" style="margin-top:10px">아직 샘플 외 분석이 없어요. 실제 입찰서를 분석하고 틀린 값을 고치면 여기에 쌓여요.</p>') + '</div>';
 }
@@ -2454,7 +2751,10 @@ function cleanStd(x){
   return b;
 }
 function cleanFields(a){ var F = {}; if(!a.fields || typeof a.fields !== 'object') a.fields = {}; Object.keys(a.fields || {}).forEach(function(k){ var f = a.fields[k]; if(Object.prototype.hasOwnProperty.call(BL.FMAP, k) && f && typeof f === 'object' && f.v && typeof f.v === 'object'){ try { BL.FMAP[k].show(f.v); if(f.cands != null && !Array.isArray(f.cands)) delete f.cands; if(typeof f.quote !== 'string') f.quote = ''; if(f.page != null && !(+f.page > 0)) f.page = null; if(['rule','ai','manual'].indexOf(f.by) < 0) f.by = 'rule'; if(f.wasShow != null && typeof f.wasShow !== 'string') delete f.wasShow; if(Array.isArray(f.cands)) f.cands = f.cands.filter(function(c){ try { return c && c.v && typeof c.v === 'object' && (BL.FMAP[k].show(c.v), true); } catch(e){ return false; } }); F[k] = f; } catch(e){} } }); a.fields = F; if(a.lotFields && typeof a.lotFields !== 'object') delete a.lotFields; return a; }
-function normAnalysis(a){ a.id = String(a.id); a.pages = Array.isArray(a.pages) ? a.pages.filter(function(p){ return p && typeof p.text === 'string'; }).map(function(p, i){ p.n = +p.n || i + 1; return p; }) : []; cleanFields(a); a.notes = a.notes && typeof a.notes === 'object' ? a.notes : {}; a.done = a.done && typeof a.done === 'object' ? a.done : {}; a.tasks = Array.isArray(a.tasks) ? a.tasks.filter(function(t){ return t && typeof t === 'object' && t.id && typeof (t.t != null ? t.t : t.text) === 'string' && String(t.t != null ? t.t : t.text).trim(); }).map(function(t){ return { id: String(t.id), t: String(t.t != null ? t.t : t.text).slice(0, 500), done: !!t.done }; }) : []; if(a.letterSel != null && !Array.isArray(a.letterSel)) a.letterSel = null; if(a.letterText != null && typeof a.letterText !== 'string'){ a.letterText = null; a.letterEdited = false; } if(Array.isArray(a.letterSel)) a.letterSel = a.letterSel.filter(function(k){ return typeof k === 'string'; }); if(a.lotFields && typeof a.lotFields === 'object'){ Object.keys(a.lotFields).forEach(function(n){ var lf = a.lotFields[n]; if(!lf || typeof lf !== 'object'){ delete a.lotFields[n]; return; } a.lotFields[n] = cleanFields({ fields: lf }).fields; }); } else delete a.lotFields; if(a.outcome && (typeof a.outcome !== 'object' || !DEC.hasOwnProperty(a.outcome.decision || '') || !RES.hasOwnProperty(a.outcome.result || ''))) delete a.outcome; a.reviews = Array.isArray(a.reviews) ? a.reviews.filter(function(r){ return r && r.id; }).map(function(r){ return { id: String(r.id), by: typeof r.by === 'string' ? r.by : '', role: typeof r.role === 'string' ? r.role : '', op: Object.prototype.hasOwnProperty.call(RV_OP, r.op) ? r.op : 'cond', text: (typeof r.text === 'string' ? r.text : '').slice(0, 2000), at: +r.at > 946684800000 && +r.at < Date.now() + 864e5 ? +r.at : Date.now() }; }) : []; a.rvDeleted = Array.isArray(a.rvDeleted) ? a.rvDeleted.map(String) : []; if(a.approval && (typeof a.approval !== 'object' || !Object.prototype.hasOwnProperty.call(AP_ST, a.approval.status) || !(+a.approval.at > 0))) delete a.approval; if(a.biz && typeof a.biz !== 'object') delete a.biz; a.createdAt = +a.createdAt > 946684800000 && +a.createdAt < Date.now() + 864e5 ? +a.createdAt : Date.now(); if(a.title != null && typeof a.title !== 'string') delete a.title; if(a.kind !== undefined && a.kind !== null && !(Object.prototype.hasOwnProperty.call(BL.NONTX, a.kind) || a.kind === 'single')) a.kind = null; a.name = typeof a.name === 'string' && a.name ? a.name : typeof a.title === 'string' && a.title ? a.title : '공유받은 분석'; return a; }
+function normAnalysis(a){ a.id = String(a.id); a.pages = Array.isArray(a.pages) ? a.pages.filter(function(p){ return p && typeof p.text === 'string'; }).map(function(p, i){ p.n = +p.n || i + 1; return p; }) : []; cleanFields(a); a.notes = a.notes && typeof a.notes === 'object' ? a.notes : {}; a.done = a.done && typeof a.done === 'object' ? a.done : {}; a.tasks = Array.isArray(a.tasks) ? a.tasks.filter(function(t){ return t && typeof t === 'object' && t.id && typeof (t.t != null ? t.t : t.text) === 'string' && String(t.t != null ? t.t : t.text).trim(); }).map(function(t){ return { id: String(t.id), t: String(t.t != null ? t.t : t.text).slice(0, 500), done: !!t.done }; }) : []; if(a.letterSel != null && !Array.isArray(a.letterSel)) a.letterSel = null; if(a.qdone && typeof a.qdone !== 'object') delete a.qdone; if(a.time && typeof a.time !== 'object') delete a.time; if(a.realSrc != null && (typeof a.realSrc !== 'string' || !/^https:\/\//.test(a.realSrc))) delete a.realSrc; if(a.procMs != null && !(+a.procMs >= 0)) delete a.procMs; if(a.letterText != null && typeof a.letterText !== 'string'){ a.letterText = null; a.letterEdited = false; } if(Array.isArray(a.letterSel)) a.letterSel = a.letterSel.filter(function(k){ return typeof k === 'string'; }); if(a.lotFields && typeof a.lotFields === 'object'){ Object.keys(a.lotFields).forEach(function(n){ var lf = a.lotFields[n]; if(!lf || typeof lf !== 'object'){ delete a.lotFields[n]; return; } a.lotFields[n] = cleanFields({ fields: lf }).fields; }); } else delete a.lotFields; if(a.outcome && (typeof a.outcome !== 'object' || !DEC.hasOwnProperty(a.outcome.decision || '') || !RES.hasOwnProperty(a.outcome.result || ''))) delete a.outcome; a.reviews = Array.isArray(a.reviews) ? a.reviews.filter(function(r){ return r && r.id; }).map(function(r){ return { id: String(r.id), by: typeof r.by === 'string' ? r.by : '', role: typeof r.role === 'string' ? r.role : '', op: Object.prototype.hasOwnProperty.call(RV_OP, r.op) ? r.op : 'cond', text: (typeof r.text === 'string' ? r.text : '').slice(0, 2000), at: +r.at > 946684800000 && +r.at < Date.now() + 864e5 ? +r.at : Date.now() }; }) : []; a.rvDeleted = Array.isArray(a.rvDeleted) ? a.rvDeleted.map(String) : []; if(a.approval && (typeof a.approval !== 'object' || !Object.prototype.hasOwnProperty.call(AP_ST, a.approval.status) || !(+a.approval.at > 0))) delete a.approval; if(a.biz && typeof a.biz !== 'object') delete a.biz; a.createdAt = +a.createdAt > 946684800000 && +a.createdAt < Date.now() + 864e5 ? +a.createdAt : Date.now(); if(a.title != null && typeof a.title !== 'string') delete a.title; if(a.kind !== undefined && a.kind !== null && !(Object.prototype.hasOwnProperty.call(BL.NONTX, a.kind) || a.kind === 'single')) a.kind = null; a.name = typeof a.name === 'string' && a.name ? a.name : typeof a.title === 'string' && a.title ? a.title : '공유받은 분석';
+  // 예전에 분석한 기록에도 새로 추가된 견적 조건 항목(이행보증 등)을 원문에서 한 번 더 찾아 채워요
+  if(!a.xq && a.pages.length){ try { var nf = BL.extract(a.pages, { lot: a.lot || 0 }); BL.FIELDS.forEach(function(d){ if(d.x && !a.fields[d.k] && nf[d.k]) a.fields[d.k] = nf[d.k]; }); } catch(e){} a.xq = 1; }
+  return a; }
 function importShare(d){
   if(!d || d.app !== 'BidLens' || d.kind !== 'share' || !d.analysis || !d.analysis.id || !d.analysis.fields || typeof d.analysis.fields !== 'object' || !Object.keys(d.analysis.fields).length || (!(Array.isArray(d.analysis.pages) && d.analysis.pages.length) && !d.analysis.pagesDropped)){ toast('BidLens 공유 파일이 아니거나 내용이 비어 있어요.'); return false; }
   var inc = normAnalysis(JSON.parse(JSON.stringify(d.analysis))), sd = d.standard;
@@ -2509,6 +2809,11 @@ function enVal(k, v){
     case 'ld': return v.rate != null ? v.rate + '% per ' + (v.per || 'period') + (v.cap ? ', max ' + v.cap + '%' : '') : v.amt != null ? v.cur + ' ' + v.amt + ' per ' + (v.per || 'period') + (v.cap ? ', max ' + v.cap + '%' : '') : 'Rate and cap not stated';
     case 'payment': return v.text || '';
     case 'priceAdj': return v.fixed ? 'Firm and fixed price' : 'Price adjustment applicable';
+    case 'perfSecurity': return v.none ? 'Not required' : v.pct != null ? v.pct + '% of the Contract Price' : v.amt != null ? v.cur + ' ' + v.amt : 'Required (amount to be confirmed)';
+    case 'bidValidity': return v.days + ' days';
+    case 'inspection': return v.none ? 'No witness testing' : 'Witness testing at works' + (v.persons ? ' (' + v.persons + ' persons)' : '') + (v.cost === 'supplier' ? ', costs borne by the Supplier' : v.cost === 'buyer' ? ', costs borne by the Purchaser' : '');
+    case 'supervision': return v.none ? 'Not required' : 'Supervision of installation' + (v.comm ? ' and commissioning' : '') + (v.days ? ' (' + v.days + ' days)' : '');
+    case 'spares': return v.none ? 'Not required' : v.mand ? 'Mandatory spare parts' : 'Recommended spare parts (priced separately)';
     default: return '';
   }
 }
@@ -2562,7 +2867,7 @@ async function exportCompliance(an){
   var std = getStd(an.stdId), ev = BL.evaluate(an, std, settings), f = an.fields, prof = settings.profile;
   if(BL.NONTX[ev.kind] || ev.ko.some(function(r){ return r.def.g === 'tech'; })){ toast(BL.NONTX[ev.kind] ? ({ reactor: '리액터', switchgear: '개폐기 · 차단기', cable: '전선 · 케이블' })[ev.kind] + ' 입찰이라 변압기 표준품 기준의 영문 양식은 만들지 않았어요.' : '입찰 제품군이 비교 기준 표준품과 달라(' + ev.ko.filter(function(r){ return r.def.g === 'tech'; }).map(function(r){ return r.def.label; }).join(', ') + ') 영문 양식을 만들지 않았어요. 맞는 표준품을 고른 뒤 다시 눌러 주세요.'); return; }
   var head = [['Tender', BL.enTitle(an) || (an.fields.rfpNo ? an.fields.rfpNo.v.text : '-')], ['Employer', f.employer ? f.employer.v.text : ''], ['Tender reference', f.rfpNo ? f.rfpNo.v.text : ''], ['Bidder', prof.company && !/[\u3131-\uD79D]/.test(prof.company) ? prof.company : '[Company]'], ['Prepared by', [prof.name && !/[\u3131-\uD79D]/.test(prof.name) ? prof.name : '[Name]', prof.title && !/[\u3131-\uD79D]/.test(prof.title) ? prof.title : ''].filter(Boolean).join(', ')], ['Date', new Date().toISOString().slice(0, 10)], []];
-  var rows = ev.rows.filter(function(r){ return r.def.g !== 'basic'; }), n = 0;
+  var rows = ev.rows.filter(function(r){ return r.def.g !== 'basic' && r.def.g !== 'xq'; }), n = 0;
   var comp = [['TECHNICAL AND COMMERCIAL COMPLIANCE STATEMENT']].concat([[]], head, [['No.', 'Item', 'Tender requirement (quoted)', 'Bidder\'s offer', 'Compliance', 'Remarks', 'Tender page']]).concat(rows.map(function(r){ n++; var q = r.f ? String(r.f.quote || '').replace(/\s+/g, ' ').slice(0, 260) : 'Not stated in the bidding documents'; return [n, r.def.en, enReq(r), enOffer(r, std, an) || 'Complied', enComp(r), enRemark(r), enPage(an, r)]; }));
   var dv = rows.filter(function(r){ return (r.c.st === 'adj' && !ADAPT_K[r.def.k]) || r.c.st === 'no' || r.c.st === 'ask'; }); n = 0;
   var dev = [['DEVIATION SCHEDULE']].concat([[]], head, [['No.', 'Item', 'Tender requirement', 'Bidder\'s offer / proposed alternative', 'Type', 'Explanation / request', 'Tender page']]).concat(dv.map(function(r){ n++; return [n, r.def.en, r.v ? withUnit(enVal(r.def.k, r.v), r.def.k) : 'Not stated', enOffer(r, std, an), r.c.st === 'ask' ? 'Clarification' : r.c.st === 'no' ? 'Major deviation' : 'Minor deviation', letterItemEn(an, ev, std, r.def.k) || DEV_FB[r.def.k] || (r.c.st === 'ask' ? 'Not stated in the bidding documents; clarification requested.' : 'Alternative as stated; please confirm acceptability.'), enPage(an, r)]; }));
@@ -2675,7 +2980,7 @@ async function runOcr(pages, stepIdx){
   return { n: 0, err: lastErr, total: cand.length };
 }
 async function runAnalysis(src){
-  var liveSrc = S.pendingLive || null; S.pendingLive = null;
+  var liveSrc = S.pendingLive || null; S.pendingLive = null; var realSrc = S.pendingReal || null, realTitle = S.pendingRealTitle || null; S.pendingReal = null; S.pendingRealTitle = null; var tStart = Date.now();
   S.view = 'processing';
   S.proc = { name: src.name, steps: [], progress: 0.05, error: null, aiRunning: false };
   renderRail(); renderMain(); window.scrollTo(0, 0);
@@ -2717,7 +3022,7 @@ async function runAnalysis(src){
     S.proc.progress = 0.7;
     var i2 = procStep('핵심 규격 추출 (문장 · 표 패턴 분석)');
     var fields = BL.extract(pages);
-    procDone(i2, 'done', Object.keys(fields).length + ' / ' + BL.FIELDS.length + '개 항목 찾음');
+    procDone(i2, 'done', Object.keys(fields).filter(function(k){ return BL.FMAP[k] && !BL.FMAP[k].x; }).length + ' / ' + BL.CORE_N + '개 핵심 항목 찾음');
     if(S.ai && S.aiOn && aiMissing(fields).length){
       var i3 = procStep('Claude로 빠진 항목 보완 (' + aiMissing(fields).length + '개)');
       S.proc.aiRunning = true; renderMain();
@@ -2733,7 +3038,7 @@ async function runAnalysis(src){
     if(docNames.length > 1){ var nos = {}; docNames.forEach(function(dn){ var r0 = BL.extract(pages.filter(function(p){ return p.doc === dn; })); if(r0.rfpNo) nos[r0.rfpNo.v.text.toUpperCase()] = 1; }); if(Object.keys(nos).length > 1) S.mixWarn = '올린 파일들의 입찰번호가 서로 달라요(' + Object.keys(nos).join(' · ') + '). 다른 입찰서가 섞이지 않았는지 확인해 주세요.'; }
     var docs = {}; pages.forEach(function(p){ if(p.doc) docs[p.doc] = 1; });
     var ocrN = pages.filter(function(p){ return p.ocr; }).length;
-    var an = { id: uid(), createdAt: Date.now(), ocrPages: ocrN, name: src.name, title: liveSrc ? liveSrc.title : titleLine, srcTitle: liveSrc ? liveSrc.title : titleLine, lotCount: BL.lotsOf(pages).length, source: src.kind, sample: src.kind === 'sample', pages: pages, docCount: Object.keys(docs).length || 1, fields: fields, kind: BL.productKind(pages, fields), liveId: liveSrc ? liveSrc.id : undefined, liveUrl: liveSrc ? liveSrc.url : undefined, stdId: !S.stdChoice || S.stdChoice === 'auto' ? pickStd(fields) : S.stdChoice, autoStd: !S.stdChoice || S.stdChoice === 'auto', notes: {}, letterSel: null, done: {}, tasks: [] };
+    var an = { id: uid(), xq: 1, createdAt: Date.now(), ocrPages: ocrN, name: src.name, procMs: Date.now() - tStart, realSrc: realSrc, title: liveSrc ? liveSrc.title : realTitle || titleLine, srcTitle: liveSrc ? liveSrc.title : realTitle || titleLine, lotCount: BL.lotsOf(pages).length, source: src.kind, sample: src.kind === 'sample', pages: pages, docCount: Object.keys(docs).length || 1, fields: fields, kind: BL.productKind(pages, fields), liveId: liveSrc ? liveSrc.id : undefined, liveUrl: liveSrc ? liveSrc.url : undefined, stdId: !S.stdChoice || S.stdChoice === 'auto' ? pickStd(fields) : S.stdChoice, autoStd: !S.stdChoice || S.stdChoice === 'auto', notes: {}, letterSel: null, done: {}, tasks: [] };
     analyses.unshift(an); saveAll();
     S.proc.progress = 1; procDone(i4, 'done');
     S.currentId = an.id; S.tab = 'summary'; S.group = 'all'; S.status = 'all'; S.sel = null; S.search = ''; S.showBrief = false;
@@ -2752,21 +3057,22 @@ function viewResult(){
   if(!an) return '<div class="card empty"><p style="margin-bottom:14px">열려 있는 분석이 없어요.</p><button type="button" class="btn-a pri" data-view="new">새 분석 시작</button></div>';
   var std = getStd(an.stdId); var ev = BL.evaluate(an, std, settings); var V = VERDICT[ev.verdict];
   var chk = BL.checklist(an, ev, std); var doneN = chk.filter(function(c){ return an.done && an.done[c.k]; }).length + (an.tasks || []).filter(function(t){ return t.done; }).length; var allN = chk.length + (an.tasks || []).length;
-  var tabs = [['summary','요약'], ['compare','규격 비교', ev.count.adj + ev.count.no + ev.count.ask, '확인이 필요한 항목 수 (조정 · 불일치 · 질의)'], ['evidence','원문 근거'], ['letter','질의서', (function(){ var lc = BL.letterCandidates(ev).map(function(r){ return r.def.k; }); var sel = an.letterSel || defaultSel(BL.letterCandidates(ev), ev); return sel.filter(function(k){ return lc.indexOf(k) >= 0; }).length; })(), '질의서에 넣은 항목 수'], ['prep','제출 준비', doneN + '/' + allN, '완료 / 전체 할 일'], ['notes','메모', Object.keys(an.notes || {}).length || '', '메모를 남긴 항목 수']];
+  var tabs = [['summary','요약'], ['compare','규격 비교', ev.count.adj + ev.count.no + ev.count.ask, '확인이 필요한 항목 수 (조정 · 불일치 · 질의)'], ['evidence','원문 근거'], ['letter','질의서', (function(){ var lc = BL.letterCandidates(ev).map(function(r){ return r.def.k; }); var sel = an.letterSel || defaultSel(BL.letterCandidates(ev), ev); return sel.filter(function(k){ return lc.indexOf(k) >= 0; }).length; })(), '질의서에 넣은 항목 수'], ['prep','제출 준비', doneN + '/' + allN, '완료 / 전체 할 일'], ['quote','견적 준비', (function(){ var qi = quoteItems(an, ev, std); an.qdone = an.qdone || {}; return qi.filter(function(x){ return an.qdone[x.k]; }).length + '/' + qi.length; })(), '견적에 반영할 항목 (완료 / 전체)'], ['notes','메모', Object.keys(an.notes || {}).length || '', '메모를 남긴 항목 수']];
   var head = S.renaming
     ? '<form id="renameForm" class="gap8" style="flex:1 1 320px"><label class="sr" for="renameIn">분석 이름</label><input class="ainput" id="renameIn" value="' + esc(titleUi(an)) + '" style="flex:1 1 220px"><button type="submit" class="btn-a blue btn-sm">저장</button><button type="button" class="btn-a btn-sm" data-act="renameNo">취소</button></form>'
-    : '<div style="min-width:0;flex:1 1 320px"><p class="mono" style="font-size:13px;color:var(--ink-3);overflow-wrap:anywhere">' + esc(an.fields.employer ? an.fields.employer.v.text : '발주처 미확인') + ' · ' + esc(shortName(an)) + (an.docCount > 1 ? ' · 파일 ' + an.docCount + '개' : '') + ' · ' + an.pages.length + '쪽' + (an.sample ? ' · 샘플' : '') + '</p>' + (an.approval && an.approval.status && an.approval.status !== 'draft' ? '<p style="margin-top:6px">' + apBadge(an).replace('margin-left:6px;', '') + '</p>' : '') + '<h1 class="ttl" style="margin-top:6px;overflow-wrap:anywhere">' + esc(titleUi(an)) + ' <button type="button" class="linkbtn" data-act="rename" style="font-family:var(--f-sans);font-size:13px;vertical-align:4px">이름 바꾸기</button></h1></div>';
+    : '<div style="min-width:0;flex:1 1 460px"><p class="mono" style="font-size:13px;color:var(--ink-3);overflow-wrap:anywhere">' + esc(an.fields.employer ? an.fields.employer.v.text : '발주처 미확인') + ' · ' + esc(shortName(an)) + (an.docCount > 1 ? ' · 파일 ' + an.docCount + '개' : '') + ' · ' + an.pages.length + '쪽' + (an.sample ? ' · 샘플' : '') + (an.realSrc && /^https:\/\//.test(an.realSrc) ? ' · <a href="' + esc(an.realSrc) + '" target="_blank" rel="noopener" style="color:inherit">원문 출처</a> (발췌본 · 쪽 번호는 발췌 기준)' : '') + '</p>' + (an.approval && an.approval.status && an.approval.status !== 'draft' ? '<p style="margin-top:6px">' + apBadge(an).replace('margin-left:6px;', '') + '</p>' : '') + '<h1 class="ttl" style="margin-top:6px;overflow-wrap:anywhere">' + esc(titleUi(an)) + ' <button type="button" class="linkbtn" data-act="rename" style="font-family:var(--f-sans);font-size:13px;vertical-align:4px">이름 바꾸기</button></h1></div>';
   var html = '<div class="between">' + head +
     '<div class="gap8 res-ctl"><label class="sr" for="resStd">비교 기준 표준품</label><select class="aselect" id="resStd" style="width:auto;max-width:250px" title="비교 기준 표준품">' + stdOptions(an.stdId) + '</select><span class="res-ex"><button type="button" class="btn-a" data-act="exportCsv">CSV</button><button type="button" class="btn-a" data-act="exportComp" title="Compliance Statement · Deviation Schedule · GTP (영문)">영문 양식</button><button type="button" class="btn-a" data-act="shareOut" title="동료에게 보낼 공유 파일">공유 파일</button>' + (S.db ? '<button type="button" class="btn-a" data-act="teamPut" title="이 BidLens를 공유받은 동료에게 실시간으로 보여 줘요">팀 공간에 올리기</button>' : '') + '<button type="button" class="btn-a pri" data-act="exportXlsx">엑셀 내보내기</button></span></div></div>' +
     (function(){ var lots = an.pages.length ? BL.lotsOf(an.pages) : []; if(!lots.length) return ''; return '<div class="card pad lot-bar" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:#BFD3EE;background:#F3F8FF"><label for="lotSel" style="font-weight:600;font-size:14px">로트 ' + lots.length + '개</label><select class="aselect" id="lotSel" style="width:auto;max-width:100%"><option value="0"' + (!an.lot ? ' selected' : '') + '>전체 문서 (로트 구분 없이)</option>' + lots.map(function(l){ return '<option value="' + l.n + '"' + (an.lot === l.n ? ' selected' : '') + '>' + esc(l.label) + '</option>'; }).join('') + '</select><span class="hint" style="flex:1 1 220px">' + (an.lot ? 'Lot ' + an.lot + '의 사양으로 다시 분석한 결과예요.' : '로트를 고르면 그 로트의 사양만으로 다시 분석해요. 로트별로 판정이 다를 수 있어요.') + '</span></div>'; })() +
     (an.pagesDropped && !an.pages.length ? '<p class="hint" style="margin-top:10px">' + (an.pagesDropped === 'share' ? '팀 공간 용량 제한으로 원문 없이 받은 분석이에요. 원문이 필요하면 올린 사람에게 공유 파일을 받아 주세요.' : '저장 공간 문제로 이 분석의 원문은 보관되지 않았어요.') + ' 값과 판정은 그대로 볼 수 있어요.</p>' : '') +
     '<div class="tabs" role="tablist" aria-label="분석 결과">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (S.tab === t[0]) + '" tabindex="' + (S.tab === t[0] ? 0 : -1) + '" data-tab="' + t[0] + '"' + (t[3] ? ' title="' + t[3] + '"' : '') + '>' + t[1] + (t[2] !== undefined && t[2] !== '' ? '<span class="c">' + t[2] + '</span>' : '') + '</button>'; }).join('') + '</div>';
   html += '<div id="tabpanel" role="tabpanel" aria-label="' + esc((tabs.filter(function(t){ return t[0] === S.tab; })[0] || ['', ''])[1]) + '">';
-  if(S.tab === 'summary') html += tabSummary(an, ev, std, V);
+  if(S.tab === 'summary') html += tabSummary(an, ev, std, V) + timeCard(an);
   else if(S.tab === 'compare') html += (hasGtp(an) ? '<div class="card pad" style="margin-bottom:14px;border-color:#BFD3EE;background:#F3F8FF"><p style="font-weight:600">이 입찰서에 GTP(보증 기술 사양표)가 있어요</p><p class="hint" style="margin-top:4px;line-height:1.6">표 형식의 사양도 읽어서 아래에 반영했어요. 위쪽 <b>영문 양식</b>을 누르면 GTP 시트에 요구값과 우리 보증값이 나란히 채워져요.</p></div>' : '') + tabCompare(an, ev, std);
   else if(S.tab === 'evidence') html += tabEvidence(an, ev, std);
   else if(S.tab === 'letter') html += tabLetter(an, ev, std);
   else if(S.tab === 'prep') html += tabPrep(an, ev, chk);
+  else if(S.tab === 'quote') html += tabQuote(an, ev, std);
   else html += tabNotes(an, ev);
   return html + '</div>';
 }
@@ -2798,7 +3104,7 @@ function aiBox(an){
   if(!an.pages.length) return '';
   var miss = aiMissing(an.fields);
   if(!miss.length) return '';
-  if(!S.ai) return '<div class="card pad" style="margin-top:16px"><p style="font-weight:600">못 찾은 항목 ' + miss.length + '개 · 다른 AI로 보완하기</p><p class="hint" style="margin-top:4px;line-height:1.7">' + miss.map(function(f){ return f.label; }).join(', ') + '</p>' +
+  if(!S.ai) return '<div class="card pad" style="margin-top:16px"><p style="font-weight:600">못 찾은 항목 ' + miss.filter(function(f){ return !f.x; }).length + '개' + (miss.some(function(f){ return f.x; }) ? ' (+ 견적 조건 ' + miss.filter(function(f){ return f.x; }).length + '개)' : '') + ' · 다른 AI로 보완하기</p><p class="hint" style="margin-top:4px;line-height:1.7">' + miss.filter(function(f){ return !f.x; }).map(function(f){ return f.label; }).join(', ') + (miss.some(function(f){ return f.x; }) ? '<br>견적 조건: ' + miss.filter(function(f){ return f.x; }).map(function(f){ return f.label; }).join(', ') : '') + '</p>' +
     '<ol class="hint" style="margin:10px 0 0;padding-left:20px;line-height:1.9"><li>"AI 요청문 복사"를 눌러 ChatGPT · Claude 등 사용하는 AI 대화창에 붙여넣어요. (회사 보안 규정상 외부 AI 사용이 가능한 문서인지 먼저 확인하세요)</li><li>AI의 답변 전체를 아래 칸에 붙여넣고 "답변 적용"을 눌러요.</li><li>AI가 준 문장이 <b>원문에 실제로 있고 값이 읽힐 때만</b> 추가돼요. 추가된 값에는 AI 표시가 붙어요.</li></ol>' +
     '<div class="gap8" style="margin-top:12px"><button type="button" class="btn-a" data-act="aiCopy">AI 요청문 복사</button></div>' +
     '<label class="alabel" for="aiAns" style="margin-top:12px">AI 답변 붙여넣기</label><textarea class="atext" id="aiAns" style="min-height:90px" placeholder=\'{"items":[{"key":"ld","page":9,"quote":"..."}]}\'>' + esc(S.aiDraft || '') + '</textarea>' +
@@ -2810,6 +3116,12 @@ function koText(ev){
   var prod = ev.ko.filter(function(r){ return r.def.g === 'tech'; }), qual = ev.ko.filter(function(r){ return r.def.g !== 'tech'; });
   return [prod.length ? '자사 표준품과 제품군이 맞지 않아요(' + prod.map(function(r){ return r.def.label; }).join(', ') + ')' : '', qual.length ? '입찰 자격 결격 사유가 ' + qual.length + '건 있어요(' + qual.map(function(r){ return r.def.label; }).join(', ') + ')' : ''].filter(Boolean).join('. ') + '. 이대로는 참여가 어려워요.' + (ev.newDesign && !prod.length ? ' 정격(전압 · 용량 · 주파수 · 결선)도 표준품과 크게 달라 사실상 신규 설계예요.' : '') + (prod.length && !qual.length ? ' 이 사양을 생산할 수 있다면 맞는 표준품을 등록해 다시 비교하세요.' : '');
 }
+function foldWrap(key, html, title, sub, defOpen){
+  if(!html) return ''; S.fold = S.fold || {}; var open = S.fold[key] != null ? S.fold[key] : defOpen;
+  return '<details class="fold" data-fold="' + key + '"' + (open ? ' open' : '') + '><summary><span class="ft">' + title + '</span><span class="fs">' + sub + '</span></summary>' + html + '</details>';
+}
+window.addEventListener('beforeprint', function(){ var ta = document.getElementById('letterTa'), lp = document.querySelector('.letter-print'); if(ta && lp) lp.textContent = ta.value; });
+document.addEventListener('toggle', function(e){ var d = e.target; if(d && d.dataset && d.dataset.fold){ S.fold = S.fold || {}; S.fold[d.dataset.fold] = d.open; } }, true);
 function tabSummary(an, ev, std, V){
   var f = an.fields;
   var issues = ev.rows.filter(function(r){ return r.c.st === 'no' || r.c.st === 'adj' || r.c.st === 'ask'; });
@@ -2836,6 +3148,9 @@ function tabSummary(an, ev, std, V){
       (function(){ var lc = f.lossCap && std ? BL.lossCost(f.lossCap.v, std) : null; return lc ? '<div class="kpi"><p class="l">손실 평가 가산</p><p class="v" style="font-size:20px">' + esc(f.lossCap.v.cur) + ' ' + (lc >= 1e6 ? (lc / 1e6).toFixed(2) + 'M' : Math.round(lc / 1000) + 'k') + '</p><p class="hint" style="margin-top:2px">대당' + (f.quantity && f.quantity.v.n > 1 ? ' · ' + f.quantity.v.n + '대 합계 ' + esc(f.lossCap.v.cur) + ' ' + Math.round(lc * f.quantity.v.n / 1000).toLocaleString('en-US') + 'k' : '') + ' · 자사 보증값 기준</p></div>' : '<div class="kpi"><p class="l">적용 표준</p><p class="v" style="font-size:20px">' + (f.standard ? (f.standard.v.std === 'both' ? 'IEC+IEEE' : f.standard.v.std) : '-') + '</p></div>'; })() +
       '<div class="kpi"><p class="l">견적 통화</p><p class="v" style="font-size:20px">' + (f.currency ? esc(f.currency.v.code) : '-') + '</p></div>' +
     '</div></div>' +
+  ('<div class="card issues-card" style="margin-bottom:16px"><div class="between pad" style="padding-bottom:4px;align-items:center"><p style="font-weight:600">확인할 항목 ' + issues.length + '건</p><div class="gap8"><button type="button" class="btn-a btn-sm" data-tab="prep">제출 준비 보기</button><button type="button" class="btn-a btn-sm blue" data-tab="letter">질의서 만들기</button></div></div>' +
+    (issues.length ? issues.map(function(r){ return '<div class="list-row"><div style="min-width:0;flex:1 1 240px"><p class="t">' + r.def.label + ' <span class="hint" style="display:inline;font-weight:400">' + (r.v ? esc(r.def.show(r.v)) : '') + '</span></p><p class="s2">' + esc(r.c.note || '') + '</p></div><div class="gap8">' + stBadge(r.c.st) + (r.f && r.f.page ? '<button type="button" class="linkbtn" data-ev="' + r.def.k + '">' + esc(pageLabel(an, r.f.page)) + '</button>' : '') + '<button type="button" class="btn-a btn-sm" data-edit-go="' + r.def.k + '">' + (r.v ? '값 수정' : '값 입력') + '</button></div></div>'; }).join('') : '<p class="empty">조정이나 질의가 필요한 항목이 없어요.</p>') +
+  '</div>') +
   '<div class="flex">' +
     '<div class="card pad" style="flex:1 1 300px"><p style="font-weight:600;margin-bottom:14px">참여 조건 체크 <span class="hint" style="display:inline;font-weight:400">· 제품 · 자격 · 마감</span></p><div class="stack" style="gap:12px;font-size:14px">' + ko.map(function(r){
       var t = !r.v && (r.def.k === 'iso' || r.def.k === 'localAgent') ? '<span style="color:var(--ink-3);font-weight:600;white-space:nowrap">언급 없음</span>' : !r.v ? '<span style="color:var(--ask);font-weight:600;white-space:nowrap">미기재</span>' : r.c.closed ? '<span style="color:var(--ink-3);font-weight:600;white-space:nowrap">마감 지남</span>' : r.c.ko ? '<span style="color:var(--no);font-weight:600;white-space:nowrap">' + (r.def.g === 'tech' ? '제품군 불일치' : '결격') + '</span>' : r.c.st === 'adj' ? '<span style="color:#A15C00;font-weight:600;text-align:right">' + esc(r.c.note) + '</span>' : '<span style="color:var(--ok);font-weight:600">통과</span>';
@@ -2847,16 +3162,13 @@ function tabSummary(an, ev, std, V){
     }).join('') + '</div><p class="hint" style="margin-top:14px">일치 1 · 조정 0.5 · 질의 0.4 · 불일치 0점으로 그룹별 평균을 내요. 마감까지 30일 이상이면 준비 기간 만점이에요.</p></div>' +
   '</div>' +
   prodSpecCard(an, ev) +
-  (BL.NONTX[ev.kind] ? '' : bizCard(an, ev)) +
   specCard(an, ev, std) +
   stdHint(an, ev, std) +
-  aiBox(an) +
-  '<div class="card" style="margin-top:16px"><div class="between pad" style="padding-bottom:4px;align-items:center"><p style="font-weight:600">확인할 항목 ' + issues.length + '건</p><div class="gap8"><button type="button" class="btn-a btn-sm" data-tab="prep">제출 준비 보기</button><button type="button" class="btn-a btn-sm blue" data-tab="letter">질의서 만들기</button></div></div>' +
-    (issues.length ? issues.map(function(r){ return '<div class="list-row"><div style="min-width:0;flex:1 1 240px"><p class="t">' + r.def.label + ' <span class="hint" style="display:inline;font-weight:400">' + (r.v ? esc(r.def.show(r.v)) : '') + '</span></p><p class="s2">' + esc(r.c.note || '') + '</p></div><div class="gap8">' + stBadge(r.c.st) + (r.f && r.f.page ? '<button type="button" class="linkbtn" data-ev="' + r.def.k + '">' + esc(pageLabel(an, r.f.page)) + '</button>' : '') + '<button type="button" class="btn-a btn-sm" data-edit-go="' + r.def.k + '">' + (r.v ? '값 수정' : '값 입력') + '</button></div></div>'; }).join('') : '<p class="empty">조정이나 질의가 필요한 항목이 없어요.</p>') +
-  '</div>';
+  (BL.NONTX[ev.kind] ? '' : foldWrap('biz', bizCard(an, ev), '사업 판단 요소', '생산 일정 · 위험 · 마진을 넣으면 종합 판단까지', !!(an.biz && Object.keys(an.biz).some(function(k){ return an.biz[k] !== '' && an.biz[k] != null; })))) +
+  foldWrap('ai', aiBox(an), '못 찾은 항목 보완', '다른 AI의 답변으로 빈 값 채우기', false);
 }
 function tabCompare(an, ev, std){
-  var groups = [['all','전체'], ['basic','기본정보'], ['tech','기술 규격'], ['cert','인증 · 자격'], ['comm','상업 조건']];
+  var groups = [['all','전체'], ['basic','기본정보'], ['tech','기술 규격'], ['cert','인증 · 자격'], ['comm','상업 조건'], ['xq','견적 조건']];
   var stf = [['all','모든 상태'], ['issue','확인 필요만']];
   var rows = ev.rows.filter(function(r){ return (S.group === 'all' || r.def.g === S.group) && (S.status === 'all' || r.c.st === 'adj' || r.c.st === 'no' || r.c.st === 'ask'); });
   var html = '<div class="between" style="margin-bottom:14px"><div class="chips">' + groups.map(function(g){ return '<button type="button" class="chip" aria-pressed="' + (S.group === g[0]) + '" data-group="' + g[0] + '">' + g[1] + '</button>'; }).join('') + '</div><div class="chips">' + stf.map(function(g){ return '<button type="button" class="chip" aria-pressed="' + (S.status === g[0]) + '" data-status="' + g[0] + '">' + g[1] + '</button>'; }).join('') + '</div></div>';
@@ -2931,7 +3243,7 @@ function tabLetter(an, ev, std){
   return '<div class="flex" style="align-items:flex-start">' +
     '<div class="card pad" style="flex:2 1 440px;min-width:0"><div class="between" style="margin-bottom:14px;align-items:center"><p style="font-size:19px;font-weight:600">Request for Clarification</p>' + (cd != null ? '<span class="gap8" style="font-size:13px;color:var(--ink-3)">질의 마감 ' + ddChip(cd) + '</span>' : '') + '</div>' +
       (cd != null && cd < 0 ? '<p class="hint" style="margin:0 0 12px;color:var(--no)">질의 마감이 지났어요. 발주처가 질의를 받는지 먼저 확인하세요.</p>' : '') +
-      '<label class="sr" for="letterTa">질의서 본문</label><textarea class="atext letter" id="letterTa">' + esc(text) + '</textarea>' +
+      '<label class="sr" for="letterTa">질의서 본문</label><textarea class="atext letter" id="letterTa">' + esc(text) + '</textarea><div class="letter-print" aria-hidden="true">' + esc(text) + '</div>' +
       '<p class="hint" id="letterHint" style="margin-top:8px">' + (lock ? '직접 고친 내용이 저장돼 있어요. 항목을 다시 고르려면 "초안 다시 만들기"를 누르세요.' : '본문을 직접 고칠 수 있고, 고친 내용은 자동으로 저장돼요.') + '</p>' +
     '</div>' +
     '<div class="card pad stack" style="flex:1 1 260px">' +
@@ -2967,6 +3279,24 @@ function tabNotes(an, ev){
 }
 
 /* ---------------- History / Standards / Schedule / Settings ---------------- */
+function pipeStrip(){
+  if(!analyses.length) return '';
+  var open = 0, bid = 0, rev = 0, soon = 0, clar = 0;
+  analyses.forEach(function(a){
+    var ev = evalOf(a), dl = a.fields.bidDeadline ? BL.dday(a.fields.bidDeadline.v.date) : null, cd = a.fields.clarDeadline ? BL.dday(a.fields.clarDeadline.v.date) : null;
+    if(ev.verdict === 'closed') return; open++;
+    if(ev.verdict === 'bid') bid++; else if(ev.verdict === 'review') rev++;
+    if(dl != null && dl >= 0 && dl <= 14) soon++;
+    if(cd != null && cd >= 0 && cd <= 7) clar++;
+  });
+  function tile(v, l, sub, attr){ return '<button type="button" class="kpi pipe"' + attr + '><span class="l">' + l + '</span><span class="v">' + v + '</span><span class="hint" style="margin-top:2px">' + sub + '</span></button>'; }
+  return '<div class="pipe-row">' +
+    tile(open, '진행 중 입찰', '마감 전 · 전체 ' + analyses.length + '건', ' data-hv="all"') +
+    tile(bid, '참여 권장', '눌러서 목록 보기', ' data-hv="bid"') +
+    tile(rev, '검토 필요', '조정 · 질의 항목 확인', ' data-hv="review"') +
+    tile(soon + (clar ? ' · ' + clar : ''), '2주 안 제출 마감' + (clar ? ' · 7일 안 질의 마감' : ''), '마감 가까운 순으로 정렬', ' data-hs="due"') +
+  '</div>';
+}
 function viewHistory(){
   var q = S.hq.trim().toLowerCase();
   var list = analyses.filter(function(a){
@@ -2978,7 +3308,7 @@ function viewHistory(){
   var dlOf = function(a){ var n = a.fields.bidDeadline ? BL.dday(a.fields.bidDeadline.v.date) : null; return n == null ? 1e9 : n < 0 ? 1e8 - n : n; };
   list = list.slice().sort(S.hs === 'due' ? function(a, b){ return dlOf(a) - dlOf(b); } : S.hs === 'score' ? function(a, b){ return evalOf(b).score - evalOf(a).score; } : function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
   if(S.db) teamStart();
-  return '<h1 class="ttl">분석 이력</h1>' + teamCard() + '<p class="lede-a" style="margin-top:16px">이 브라우저에 저장된 분석 ' + analyses.length + '건' + (list.length !== analyses.length ? ' · 조건에 맞는 ' + list.length + '건' : '') + '</p>' +
+  return '<h1 class="ttl">분석 이력</h1>' + pipeStrip() + teamCard() + '<p class="lede-a" style="margin-top:16px">이 브라우저에 저장된 분석 ' + analyses.length + '건' + (list.length !== analyses.length ? ' · 조건에 맞는 ' + list.length + '건' : '') + '</p>' +
   '<div class="between" style="margin-top:20px;align-items:center"><div style="flex:1 1 260px;max-width:420px"><label class="sr" for="hq">이력 검색</label><input class="ainput" id="hq" type="search" placeholder="발주처, 입찰번호, 이름으로 검색" value="' + esc(S.hq) + '"></div><div><label class="sr" for="hsort">정렬</label><select class="aselect" id="hsort" style="width:auto">' + [['new','최신순'], ['due','마감 임박순'], ['score','점수 높은순']].map(function(o){ return '<option value="' + o[0] + '"' + (S.hs === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div><div class="chips">' + [['all','전체'], ['bid','Bid'], ['review','검토 필요'], ['hold','판단 보류'], ['nobid','No-Bid'], ['closed','마감 지남']].map(function(v){ return '<button type="button" class="chip" aria-pressed="' + (S.hv === v[0]) + '" data-hv="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div></div>' +
   '<div class="card" style="margin-top:16px">' + (list.length ? list.map(function(a){
     var ev = evalOf(a); var dl = a.fields.bidDeadline ? BL.dday(a.fields.bidDeadline.v.date) : null;
@@ -3274,7 +3604,9 @@ async function exportXlsx(an){
   var s2 = XLSX.utils.aoa_to_sheet([HEAD].concat(tableRows(an))); s2['!cols'] = [{ wch: 12 }, { wch: 18 }, { wch: 30 }, { wch: 22 }, { wch: 10 }, { wch: 28 }, { wch: 10 }, { wch: 80 }, { wch: 10 }, { wch: 30 }];
   var s3 = XLSX.utils.aoa_to_sheet(prep); s3['!cols'] = [{ wch: 34 }, { wch: 60 }, { wch: 12 }, { wch: 8 }, { wch: 6 }];
   var s4 = XLSX.utils.aoa_to_sheet(letterTextOf(an).split('\n').map(function(l){ return [l]; })); s4['!cols'] = [{ wch: 120 }];
-  XLSX.utils.book_append_sheet(wb, s1, '요약'); XLSX.utils.book_append_sheet(wb, s2, '규격 비교'); XLSX.utils.book_append_sheet(wb, s3, '제출 준비'); XLSX.utils.book_append_sheet(wb, s4, '질의서');
+  var qrows = [['부서', '견적에 반영할 것', '근거 · 입찰서 값', '영향', '완료']].concat(quoteItems(an, ev, std).sort(function(a, b){ var o = Object.keys(Q_DEPT); return o.indexOf(a.dept) - o.indexOf(b.dept); }).map(function(x){ return [Q_DEPT[x.dept], x.t, x.why, Q_IMP[x.imp][0], (an.qdone || {})[x.k] ? 'O' : '']; }));
+  var s5 = XLSX.utils.aoa_to_sheet(qrows); s5['!cols'] = [{ wch: 16 }, { wch: 50 }, { wch: 60 }, { wch: 12 }, { wch: 6 }];
+  XLSX.utils.book_append_sheet(wb, s1, '요약'); XLSX.utils.book_append_sheet(wb, s2, '규격 비교'); XLSX.utils.book_append_sheet(wb, s3, '제출 준비'); XLSX.utils.book_append_sheet(wb, s5, '견적 준비'); XLSX.utils.book_append_sheet(wb, s4, '질의서');
   var out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
   await saveFile(fileBase(an) + '.xlsx', out);
 }
@@ -3330,7 +3662,7 @@ function afterRender(){
   var tf = $('#taskForm'); if(tf) tf.addEventListener('submit', function(e){ e.preventDefault(); var v = $('#taskIn').value.trim(); if(!v){ toast('할 일을 입력해 주세요'); $('#taskIn').focus(); return; } var an = current(); an.tasks = an.tasks || []; an.tasks.push({ id: uid(), t: v, done: false }); saveAll(); renderMain(); var n = $('#taskIn'); if(n) n.focus(); });
   var hl = $('#hlMark'); if(hl){ var box = $('#quoteBox'); if(box) box.scrollTop = Math.max(0, hl.offsetTop - box.offsetTop - 60); }
 }
-function editHint(k){ return { voltage: '154/22.9', capacity: '60 또는 60/80', frequency: '60', insulation: '유입식', cooling: 'ONAN/ONAF', bil: '650', impedance: '12.5', standard: 'IEC', noise: '70 dB(A)', quantity: '2대', tap: '±10% 17탭', tempRise: '60/65 K', ambient: '40 °C', vector: 'YNd1', delivery: '40 (주) 또는 9개월', warranty: '60 (개월) 또는 5년', ld: '0.5 주당, 상한 10', experience: '3건 5년', incoterms: 'DAP 현장', currency: 'USD', bidDeadline: '2026-11-06', clarDeadline: '2026-10-25', lossCap: 'USD 6500 1800', typeTest: 'KEMA 필수', iso: '필수', localAgent: '필수', priceAdj: '고정가', employer: '발주처 이름', rfpNo: '입찰번호', bidSecurity: '입찰가의 2%', payment: 'L/C 10/80/10' }[k] || '값 입력'; }
+function editHint(k){ return { voltage: '154/22.9', capacity: '60 또는 60/80', frequency: '60', insulation: '유입식', cooling: 'ONAN/ONAF', bil: '650', impedance: '12.5', standard: 'IEC', noise: '70 dB(A)', quantity: '2대', tap: '±10% 17탭', tempRise: '60/65 K', ambient: '40 °C', vector: 'YNd1', delivery: '40 (주) 또는 9개월', warranty: '60 (개월) 또는 5년', ld: '0.5 주당, 상한 10', experience: '3건 5년', incoterms: 'DAP 현장', currency: 'USD', bidDeadline: '2026-11-06', clarDeadline: '2026-10-25', lossCap: 'USD 6500 1800', typeTest: 'KEMA 필수', iso: '필수', localAgent: '필수', priceAdj: '고정가', employer: '발주처 이름', rfpNo: '입찰번호', bidSecurity: '입찰가의 2%', payment: 'L/C 10/80/10', perfSecurity: '10% 또는 USD 200000 또는 없음', bidValidity: '120일 또는 4개월', inspection: '2명 공급자 부담 또는 없음', supervision: '14일 또는 없음', spares: '필수 · 권장 · 없음' }[k] || '값 입력'; }
 var saveTimer = null;
 function saveDebounced(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveAll, 400); }
 function handleFiles(list){
@@ -3401,6 +3733,7 @@ document.addEventListener('click', function(e){
   if(d.tab){ S.tab = d.tab; S.editKey = null; S.renaming = false; renderMain(); if(t.closest('.list-row, .card')) window.scrollTo(0, 0); return; }
   if(d.group){ S.group = d.group; renderMain(); return; }
   if(d.status){ S.status = d.status; renderMain(); return; }
+  if(d.hs){ S.hs = d.hs; S.hv = 'all'; renderMain(); return; }
   if(d.hv){ S.hv = d.hv; renderMain(); return; }
   if(d.ev){ S.sel = d.ev; S.tab = 'evidence'; renderMain(); window.scrollTo(0, 0); return; }
   if(d.sel){ S.sel = d.sel; renderMain(); return; }
@@ -3455,6 +3788,9 @@ document.addEventListener('click', function(e){
     case 'renameNo': S.renaming = false; renderMain(); break;
     case 'exportCsv': if(an){ var csv = csvOf(an); saveFile(fileBase(an) + '.csv', csv).then(function(okd){ if(!okd) copyText(csv.replace(/^﻿/, '').replace(/,/g, '\t'), '파일 저장을 쓸 수 없어 표를 복사했어요. 엑셀에 붙여넣으세요.'); }); } break;
     case 'exportXlsx': if(an) exportXlsx(an); break;
+    case 'kbHelp': toast('단축키 · 1~7 결과 탭 이동 · / 이력 검색 · N 새 분석 · Esc 닫기'); break;
+    case 'copyQuote': if(an){ var evq = evalOf(an); copyText(quoteMemo(an, evq, getStd(an.stdId)), '견적 요청 메모를 복사했어요 · 메일이나 메신저에 붙여넣으세요'); } break;
+    case 'realRfp': { var rid = ($('#realSel') || {}).value, rr = REAL_RFPS.filter(function(x){ return x.id === rid; })[0]; if(!rr) break; var exR = analyses.filter(function(a){ return a.realSrc === rr.src && !a.lot; })[0]; if(exR){ S.currentId = exR.id; S.tab = 'summary'; S.sel = null; S.editKey = null; S.showBrief = false; setView('result'); toast('이미 분석한 공개 입찰서라 기존 결과를 열었어요. 새로 분석하려면 이력에서 지운 뒤 다시 눌러 주세요.'); break; } S.pendingReal = rr.src; S.pendingRealTitle = rr.en; runAnalysis({ kind: 'text', text: rr.text, name: rr.label + ' · 공개 입찰서 발췌' }); break; }
     case 'copyBrief': if(an){ var ev = evalOf(an); var bl0 = bizLine(an, ev); copyText(BL.brief(an, ev, getStd(an.stdId)).replace(/^(판정: .*)$/m, function(m0){ return bl0 ? m0 + '\n' + bl0 : m0; }) + (an.approval && an.approval.status && an.approval.status !== 'draft' ? '\n결재 상태: ' + AP_ST[an.approval.status] : ''), '보고용 요약을 복사했어요. 메신저나 메일에 붙여넣으세요.'); } break;
     case 'toggleBrief': S.showBrief = !S.showBrief; renderMain(); break;
     case 'pdfLetter': if(an) exportLetterPdf(an); break;
@@ -3494,6 +3830,8 @@ document.addEventListener('change', function(e){
   var an = current();
   if(t.dataset.lsel){ var k = t.dataset.lsel; var set = an.letterSel || []; if(t.checked){ if(set.indexOf(k) < 0) set.push(k); } else set = set.filter(function(x){ return x !== k; }); an.letterSel = set; saveAll(); renderMain(); }
   if(t.dataset.ck){ an.done = an.done || {}; an.done[t.dataset.ck] = t.checked; saveAll(); renderMain(); }
+  if(t.dataset.qk){ an.qdone = an.qdone || {}; an.qdone[t.dataset.qk] = t.checked; saveAll(); renderMain(); }
+  if(t.id === 'tmMan' || t.id === 'tmBl'){ var tv = Math.round(+t.value); an.time = an.time || {}; if(t.value === '') delete an.time[t.id === 'tmMan' ? 'manual' : 'withBl']; else if(tv >= 1 && tv <= 6000) an.time[t.id === 'tmMan' ? 'manual' : 'withBl'] = tv; else { toast('1~6000분 사이로 입력해 주세요'); renderMain(); refocus('#' + t.id); return; } saveAll(); renderMain(); refocus('#' + t.id); }
   if(t.dataset.ct){ (an.tasks || []).forEach(function(x){ if(x.id === t.dataset.ct) x.done = t.checked; }); saveAll(); renderMain(); }
 });
 async function aiNow(){
@@ -3539,6 +3877,15 @@ document.addEventListener('keydown', function(e){
   var tb = e.target.closest && e.target.closest('[role="tab"]');
   if(tb && /^(?:ArrowRight|ArrowLeft|Home|End)$/.test(e.key)){ e.preventDefault(); var all = $$('[role="tab"]'), i = all.indexOf(tb), nx = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; if(nx){ S.tab = nx.dataset.tab; renderMain(); var f = $('[role="tab"][data-tab="' + S.tab + '"]'); if(f) f.focus(); } }
 });
+// 단축키: 결과 화면 1~7 탭 이동 · / 검색 · N 새 분석 · ? 도움말 (입력 중에는 동작하지 않음)
+document.addEventListener('keydown', function(e){
+  if(S.screen !== 'app' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  var t = e.target; if(t && (t.isContentEditable || /^(?:INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if(S.view === 'result' && /^[1-7]$/.test(e.key)){ var tabs = $$('[role="tab"]'), b = tabs[+e.key - 1]; if(b){ e.preventDefault(); b.click(); } return; }
+  if(e.key === '/'){ e.preventDefault(); if(S.view !== 'history') setView('history'); setTimeout(function(){ var q = $('#hq'); if(q) q.focus(); }, 0); return; }
+  if(e.key === 'n' || e.key === 'N'){ e.preventDefault(); setView('new'); return; }
+  if(e.key === '?'){ e.preventDefault(); toast('단축키 · 1~7 결과 탭 이동 · / 이력 검색 · N 새 분석 · Esc 닫기'); }
+});
 (function(){ document.documentElement.dataset.theme = 'b'; var th = $('#themer'); if(th){ th.hidden = true; th.innerHTML = ''; } })();
 
 /* ---------------- Boot ---------------- */
@@ -3554,6 +3901,3 @@ if(window.claude && typeof window.claude.use === 'function'){
 }
 })();
 </script>
-
-</body>
-</html>
